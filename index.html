@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#081e42">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mushola Hasan Ali Digital Hub">
+  <title>Mushola Hasan Ali Digital Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Bakbak+One&amp;family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #011803;
+      --bg-green-top: #064e0b;
+      --bg-green-mid: #033307;
+      --bg-green-bot: #011d04;
+      --accent-green: #22c55e;
+      --accent-green-light: #4ade80;
+      --accent-gold: #facc15;
+      --card-dark: #070f09;
+      --card-border: #2e7d32;
+      --text-light: #f8fafc;
+      --text-muted: #cbd5e1;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-outer);
+      color: var(--text-light);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    .font-bakbak {
+      font-family: 'Bakbak One', sans-serif;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(34, 197, 94, 0.25) 0%, transparent 60%),
+        linear-gradient(180deg, var(--bg-green-top) 0%, var(--bg-green-mid) 45%, var(--bg-green-bot) 100%);
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 14px 14px 104px;
+      position: relative;
+      box-shadow: 0 0 36px rgba(0, 0, 0, 0.65);
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(135deg, #0b5a19 0%, #063b0f 55%, #032208 100%);
+      border: 1.5px solid rgba(74, 222, 128, 0.45);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.42);
+      gap: 12px;
+    }
+
+    .header-left { min-width: 0; }
+    .header-left h1 {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      line-height: 1.15;
+    }
+    .header-left .date-text {
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      margin-top: 2px;
+      line-height: 1.25;
+      font-weight: 500;
+    }
+    .header-left .hijri-text {
+      font-size: 0.8rem;
+      color: #4ade80;
+      font-weight: 800;
+      margin-top: 1px;
+      line-height: 1.2;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    .clock-pill {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 2.05rem;
+      line-height: 1;
+      text-align: right;
+      letter-spacing: 1px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #072d0b 0%, #0d4a14 60%, #14532d 100%);
+      border: 2px solid var(--accent-gold);
+      border-radius: 18px;
+      padding: 15px 14px;
+      text-align: center;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .hero-banner h2 {
+      font-size: 1.28rem;
+      color: var(--accent-gold);
+      letter-spacing: 0.5px;
+      margin-bottom: 3px;
+    }
+    .hero-banner p {
+      font-size: 0.76rem;
+      color: #dcfce7;
+      font-weight: 500;
+    }
+    .next-prayer-bar {
+      margin-top: 10px;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1.5px solid var(--accent-green-light);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .next-prayer-bar .np-label {
+      font-size: 0.68rem;
+      color: #bbf7d0;
+      text-transform: uppercase;
+      font-weight: 700;
+      text-align: left;
+    }
+    .next-prayer-bar .np-name {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent-green-light);
+      text-align: left;
+    }
+    .next-prayer-bar .np-countdown {
+      font-size: 1.15rem;
+      color: var(--accent-gold);
+    }
+
+    .sound-bar, .theme-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 7px 10px;
+      margin-bottom: 12px;
+      font-size: 0.73rem;
+    }
+    .sound-bar .s-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #dcfce7;
+      font-weight: 600;
+    }
+    .sound-bar .s-actions, .theme-bar .t-actions {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .theme-bar .t-label {
+      color: var(--accent-gold);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-btn {
+      background: #14532d;
+      border: 1px solid #22c55e;
+      color: #dcfce7;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #052e16;
+    }
+    .pill-btn.silent-active {
+      background: #475569;
+      border-color: #94a3b8;
+      color: #fff;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      letter-spacing: 0.7px;
+      margin: 14px 2px 8px;
+      text-transform: uppercase;
+    }
+    .section-title span.sub-badge {
+      font-size: 0.66rem;
+      color: #bbf7d0;
+      background: rgba(0,0,0,0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #2e7d32;
+      font-weight: 600;
+    }
+
+    .prayer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .prayer-card {
+      background: linear-gradient(180deg, #070707 0%, #000000 100%);
+      border: 2px solid var(--card-border);
+      border-radius: 14px;
+      padding: 9px 6px;
+      text-align: center;
+      box-shadow: inset 0 1px 6px rgba(34,197,94,0.2), 0 3px 6px rgba(0,0,0,0.45);
+      transition: all 0.2s ease;
+    }
+    .prayer-card.active {
+      border-color: var(--accent-green-light);
+      box-shadow: 0 0 14px rgba(74,222,128,0.5), inset 0 0 8px rgba(74,222,128,0.22);
+      background: linear-gradient(180deg, #071f0b 0%, #000000 100%);
+    }
+    .prayer-card .p-name {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #86efac;
+      text-transform: uppercase;
+    }
+    .prayer-card.active .p-name { color: var(--accent-green-light); }
+    .prayer-card .p-time { font-size: 1.22rem; color: #ffffff; margin: 2px 0; }
+    .prayer-card.active .p-time { color: var(--accent-gold); }
+
+    .ayyamul-card, .ramadhan-card {
+      background: linear-gradient(135deg, #0b4d16 0%, #06330e 55%, #031f07 100%);
+      border: 1.5px solid var(--accent-gold);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+    }
+    .ayyamul-top, .ramadhan-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .ayyamul-title, .ramadhan-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .ayyamul-sub, .ramadhan-sub {
+      font-size: 0.68rem;
+      color: #bbf7d0;
+      font-weight: 600;
+      text-align: right;
+    }
+    .ayyamul-grid, .ramadhan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .ayyamul-box, .ramadhan-box {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(6, 78, 11, 0.45) 100%);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .ayyamul-box.today {
+      border: 2px solid var(--accent-gold);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
+    }
+    .ayyamul-hijri { font-size: 0.72rem; font-weight: 800; color: var(--accent-gold); line-height: 1.2; }
+    .ayyamul-masehi { font-size: 0.68rem; font-weight: 700; color: #ffffff; margin-top: 3px; line-height: 1.25; }
+    .ayyamul-day { font-size: 0.62rem; color: #bbf7d0; font-weight: 600; margin-top: 1px; }
+    .ayyamul-note { margin-top: 7px; font-size: 0.66rem; color: #cbd5e1; text-align: center; line-height: 1.35; }
+    .ramadhan-num { font-size: 1.28rem; color: #ffffff; line-height: 1.1; }
+    .ramadhan-unit { font-size: 0.66rem; color: var(--accent-gold); font-weight: 700; text-transform: uppercase; margin-top: 2px; }
+    .ramadhan-welcome { text-align: center; font-size: 1.25rem; color: var(--accent-gold); padding: 6px 4px; letter-spacing: 0.6px; }
+
+    .ramadhan-carousel-wrap { margin-bottom: 14px; }
+    .rm-carousel-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .rm-carousel-btn {
+      background: linear-gradient(135deg, #14532d 0%, #064e0b 100%);
+      border: 1.5px solid var(--accent-gold);
+      color: var(--accent-gold);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .rm-carousel-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      text-align: center;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      flex: 1;
+    }
+    .rm-carousel-track {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-bottom: 6px;
+    }
+    .rm-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      background: linear-gradient(135deg, #0b5a19 0%, #063b0f 55%, #032208 100%);
+      border: 2px solid var(--accent-gold);
+      border-radius: 16px;
+      padding: 13px 14px;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+    }
+    .rm-slide-head {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(250, 204, 21, 0.55);
+    }
+    .rm-dates { text-align: left; line-height: 1.35; }
+    .rm-date-masehi { font-size: 0.74rem; font-weight: 700; color: #f8fafc; }
+    .rm-date-hijri { font-size: 0.72rem; font-weight: 700; color: #86efac; }
+    .rm-kultum-stack { display: flex; flex-direction: column; gap: 9px; }
+    .rm-kultum-box {
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: #f1f5f9;
+    }
+    .rm-kultum-box strong { color: #bbf7d0; }
+    .rm-kultum-type {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #052e16;
+      background: #86efac;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .finance-mini {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1.5px solid #2e7d32;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    .finance-mini .f-label { font-size: 0.7rem; color: #cbd5e1; font-weight: 600; }
+    .finance-mini .f-val { font-size: 1.15rem; color: var(--accent-gold); font-weight: 800; }
+    .finance-mini .f-btn {
+      font-size: 0.72rem;
+      background: #14532d;
+      color: #86efac;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid #22c55e;
+      font-weight: 700;
+    }
+
+    .khatib-card {
+      background: linear-gradient(135deg, rgba(20, 83, 45, 0.75) 0%, rgba(0, 0, 0, 0.55) 100%);
+      border: 1.5px solid var(--accent-gold);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+    .khatib-card .kh-badge {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: #052e16;
+      background: var(--accent-gold);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .khatib-card .kh-row { font-size: 0.78rem; color: #f8fafc; line-height: 1.45; }
+    .khatib-card .kh-row strong { color: #86efac; }
+
+    .program-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .program-pill {
+      display: flex;
+      align-items: stretch;
+      border-radius: 16px;
+      border: 2px solid var(--accent-gold);
+      overflow: hidden;
+      background: linear-gradient(135deg, #0d5a1a 0%, #0a4212 55%, #062e0c 100%);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+    }
+    .program-left {
+      background: linear-gradient(180deg, #064e0b 0%, #032b06 100%);
+      color: #fef9c3;
+      width: 38%;
+      min-width: 124px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      border-right: 2px solid var(--accent-gold);
+      border-top-right-radius: 14px;
+      border-bottom-right-radius: 14px;
+    }
+    .program-title { font-size: 0.76rem; font-weight: 800; line-height: 1.22; color: #facc15; }
+    .program-right {
+      flex: 1;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #f0fdf4;
+      line-height: 1.35;
+    }
+
+    .kajian-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .kajian-item {
+      background: rgba(0, 0, 0, 0.42);
+      border: 1.5px solid rgba(74, 222, 128, 0.35);
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .kajian-item.upcoming-highlight {
+      background: linear-gradient(135deg, rgba(20, 83, 45, 0.88) 0%, rgba(6, 78, 11, 0.78) 100%);
+      border: 2px solid var(--accent-gold);
+      border-left: 5px solid var(--accent-gold);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.28);
+    }
+    .kajian-badge-next {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-weight: 900;
+      color: #052e16;
+      background: var(--accent-gold);
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+      text-transform: uppercase;
+    }
+    .wa-contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      border: 1px solid #86efac;
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 9px;
+      text-decoration: none;
+      margin-top: 6px;
+    }
+    .kajian-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .kajian-hari { font-size: 0.78rem; font-weight: 800; color: var(--accent-gold); }
+    .kajian-tanggal { font-size: 0.7rem; font-weight: 600; color: #cbd5e1; }
+    .kajian-waktu {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #052e16;
+      background: #86efac;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .kajian-meta { font-size: 0.76rem; color: #f1f5f9; line-height: 1.38; }
+    .kajian-meta strong { color: #bbf7d0; }
+
+    .fin-report-card {
+      background: linear-gradient(180deg, #0b5a19 0%, #063b0f 55%, #022207 100%);
+      padding: 14px;
+      border-radius: 16px;
+      border: 2px solid var(--accent-gold);
+      color: #f8fafc;
+      line-height: 1.5;
+    }
+    .fin-report-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--accent-gold);
+      letter-spacing: 0.3px;
+    }
+    .fin-report-period {
+      font-size: 0.8rem;
+      font-style: italic;
+      color: #dcfce7;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(250, 204, 21, 0.45);
+    }
+    .fin-line {
+      font-size: 0.86rem;
+      margin: 6px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .fin-line .val-green {
+      color: #4ade80;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .fin-sub-heading {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #f0fdf4;
+      margin-top: 8px;
+    }
+    .fin-sub-list {
+      margin: 4px 0 8px 14px;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+    }
+    .fin-sub-list li {
+      margin: 3px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .fin-total-box {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(74, 222, 128, 0.5);
+    }
+
+    .qris-display {
+      background: #032b06;
+      border: 2px solid var(--accent-gold);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .qris-img-box {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qris-img-box img {
+      width: 100%;
+      max-width: 240px;
+      border-radius: 8px;
+      display: block;
+    }
+    .qris-bank-info {
+      background: rgba(0,0,0,0.45);
+      border: 1px solid #2e7d32;
+      border-radius: 10px;
+      padding: 10px;
+      color: #f8fafc;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    .qris-bank-info .bank-name { color: var(--accent-gold); font-weight: 800; font-size: 0.94rem; }
+    .qris-bank-info .bank-num {
+      font-size: 1.22rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #fff;
+      user-select: all;
+    }
+
+    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+    .menu-card {
+      background: rgba(0, 0, 0, 0.36);
+      border: 1.5px solid rgba(74, 222, 128, 0.28);
+      border-radius: 14px;
+      padding: 12px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .menu-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+      color: #052e16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .menu-text h3 { font-size: 0.78rem; font-weight: 700; color: #f8fafc; line-height: 1.2; }
+    .menu-text p { font-size: 0.64rem; color: #bbf7d0; margin-top: 2px; line-height: 1.2; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 460px;
+      background: #021d05;
+      border-top: 2px solid var(--accent-green);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 6px 4px 10px;
+      z-index: 50;
+      box-shadow: 0 -6px 20px rgba(0,0,0,0.5);
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.66rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      padding: 2px 6px;
+      flex: 1;
+    }
+    .nav-btn span.ico { font-size: 1.1rem; }
+    .nav-btn.active { color: var(--accent-gold); }
+
+    .nav-qris-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      margin-top: -26px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+    .nav-qris-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #22c55e 0%, #15803d 55%, #064e0b 100%);
+      border: 3px solid var(--accent-gold);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), 0 0 12px rgba(34, 197, 94, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-qris-label {
+      margin-top: 3px;
+      font-size: 0.66rem;
+      font-weight: 900;
+      color: var(--accent-gold);
+      letter-spacing: 0.6px;
+    }
+
+    .toast-alert {
+      display: none;
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 432px;
+      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+      color: #052e16;
+      border: 2px solid #052e16;
+      border-radius: 14px;
+      padding: 12px 14px;
+      z-index: 200;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .toast-alert.show { display: flex; }
+    .toast-alert .t-title { font-size: 0.88rem; font-weight: 900; }
+    .toast-alert .t-sub { font-size: 0.75rem; font-weight: 600; }
+    .toast-alert button {
+      background: #052e16;
+      color: #facc15;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-sheet {
+      background: linear-gradient(180deg, #064e0b 0%, #022405 100%);
+      width: 100%;
+      max-width: 460px;
+      border-radius: 22px 22px 0 0;
+      padding: 18px 16px 26px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-top: 3px solid var(--accent-gold);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+    .modal-header h3 { font-size: 1rem; color: var(--accent-gold); font-weight: 800; }
+    .btn-close {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-body { font-size: 0.86rem; line-height: 1.55; color: #f1f5f9; }
+    .btn-gold {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      margin-top: 12px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      background: #14532d;
+      color: #dcfce7;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 10px;
+      border-radius: 11px;
+      border: 1.5px solid #22c55e;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    .btn-del {
+      background: rgba(153, 27, 27, 0.75);
+      border: 1px solid #ef4444;
+      color: #fecaca;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .autosave-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #86efac;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid #22c55e;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 0.74rem; font-weight: 700; color: #bbf7d0; margin-bottom: 4px; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1.5px solid #2e7d32;
+      color: #fff;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .detail-box { background: rgba(0, 0, 0, 0.35); border: 1px solid #2e7d32; border-radius: 12px; padding: 12px; white-space: pre-line; }
+    .ed-kajian-card { background: rgba(0, 0, 0, 0.35); border: 1px solid #2e7d32; border-radius: 12px; padding: 10px; margin-bottom: 8px; }
+    .ed-kajian-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 0.74rem; font-weight: 800; color: var(--accent-gold); }
+    .error-msg { color: #fca5a5; background: rgba(153, 27, 27, 0.45); border: 1px solid #ef4444; padding: 8px 10px; border-radius: 9px; font-size: 0.78rem; margin-top: 8px; display: none; }
+
+    body[data-theme="black-gold"] {
+      --bg-outer: #050505; --bg-green-top: #1a1508; --bg-green-mid: #0c0a05; --bg-green-bot: #050505;
+      --accent-green: #d4af37; --accent-green-light: #f5d061; --accent-gold: #facc15; --card-dark: #0a0906; --card-border: #a17e22;
+    }
+    body[data-theme="black-gold"] .app-shell { background: radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.18) 0%, transparent 60%), linear-gradient(180deg, #16130b 0%, #0b0906 45%, #040404 100%); }
+    body[data-theme="black-gold"] .app-header, body[data-theme="black-gold"] .hero-banner, body[data-theme="black-gold"] .ramadhan-card, body[data-theme="black-gold"] .rm-slide, body[data-theme="black-gold"] .khatib-card, body[data-theme="black-gold"] .program-pill, body[data-theme="black-gold"] .fin-report-card, body[data-theme="black-gold"] .qris-display, body[data-theme="black-gold"] .modal-sheet {
+      background: linear-gradient(135deg, #1b170e 0%, #0f0d08 55%, #070604 100%);
+      border-color: rgba(250, 204, 21, 0.65);
+    }
+    body[data-theme="black-gold"] .bottom-nav { background: #080705; border-top-color: var(--accent-gold); }
+    body[data-theme="black-gold"] .nav-qris-btn { background: linear-gradient(135deg, #2e2610 0%, #141006 55%, #050402 100%); }
+
+    body[data-theme="blue-gold"] {
+      --bg-outer: #030a18; --bg-green-top: #0c2d5e; --bg-green-mid: #081e42; --bg-green-bot: #041024;
+      --accent-green: #3b82f6; --accent-green-light: #60a5fa; --accent-gold: #facc15; --card-dark: #071226; --card-border: #2563eb;
+    }
+    body[data-theme="blue-gold"] .app-shell { background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.25) 0%, transparent 60%), linear-gradient(180deg, #0d3269 0%, #081e42 45%, #041024 100%); }
+    body[data-theme="blue-gold"] .app-header, body[data-theme="blue-gold"] .hero-banner, body[data-theme="blue-gold"] .ramadhan-card, body[data-theme="blue-gold"] .rm-slide, body[data-theme="blue-gold"] .khatib-card, body[data-theme="blue-gold"] .program-pill, body[data-theme="blue-gold"] .fin-report-card, body[data-theme="blue-gold"] .qris-display, body[data-theme="blue-gold"] .modal-sheet {
+      background: linear-gradient(135deg, #103b7a 0%, #0a244f 55%, #05132b 100%);
+      border-color: rgba(250, 204, 21, 0.68);
+    }
+    body[data-theme="blue-gold"] .bottom-nav { background: #041024; border-top-color: var(--accent-gold); }
+    body[data-theme="blue-gold"] .nav-qris-btn { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #0c2d5e 100%); }
+  </style>
+</head>
+<body data-theme="blue-gold">
+
+<div class="toast-alert" id="prayerToast">
+  <div>
+    <div class="t-title" id="toastTitle">Waktu Shalat Telah Masuk</div>
+    <div class="t-sub" id="toastSub">Mushola Hasan Ali • Kota Denpasar</div>
+  </div>
+  <button onclick="dismissToast()">OK</button>
+</div>
+
+<div class="app-shell">
+  <header class="app-header">
+    <div class="header-left">
+      <h1 id="ui-mosque-name">Mushola Hasan Ali</h1>
+      <div class="date-text" id="live-date">Jumat, 25 Desember 2026</div>
+      <div class="hijri-text" id="live-hijri">16 Rajab 1448 H</div>
+    </div>
+    <div class="header-right" style="margin-left:auto;">
+      <div class="clock-pill font-bakbak" id="live-clock">17:06:43</div>
+    </div>
+  </header>
+
+  <section class="hero-banner">
+    <h2 class="font-bakbak">Mushola Hasan Ali Digital Hub</h2>
+    <p id="ui-tagline">Pusat Informasi, Jadwal Shalat &amp; Kegiatan Mushola</p>
+    <div class="next-prayer-bar">
+      <div>
+        <div class="np-label">Menuju Waktu Shalat</div>
+        <div class="np-name" id="next-prayer-name">Maghrib</div>
+      </div>
+      <div class="np-countdown font-bakbak" id="next-prayer-countdown">01:34:17</div>
+    </div>
+  </section>
+
+  <div class="sound-bar">
+    <div class="s-status">
+      <span id="soundStatusText">🔔 Notif Beep: <strong>Bunyi</strong></span>
+    </div>
+    <div class="s-actions">
+      <button class="pill-btn active" id="btnSoundOn" onclick="setSoundMode(true)">🔊 Bunyi</button>
+      <button class="pill-btn" id="btnSoundOff" onclick="setSoundMode(false)">🔇 Silent</button>
+      <button class="pill-btn" onclick="testBeep()">Tes Beep</button>
+    </div>
+  </div>
+
+  <div class="theme-bar">
+    <span class="t-label">🎨 Tema:</span>
+    <div class="t-actions">
+      <button type="button" class="pill-btn" id="btnThemeGreen" onclick="setTheme('green-gold')">Hijau Gold</button>
+      <button type="button" class="pill-btn" id="btnThemeBlack" onclick="setTheme('black-gold')">Hitam Gold</button>
+      <button type="button" class="pill-btn active" id="btnThemeBlue" onclick="setTheme('blue-gold')">Biru Gold</button>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <span>Jadwal Shalat Kemenag</span>
+    <span class="sub-badge" id="ui-city">Kota Denpasar (WITA)</span>
+  </div>
+  <div class="prayer-grid" id="prayer-grid">
+      <div class="prayer-card ">
+        <div class="p-name">Shubuh</div>
+        <div class="p-time font-bakbak">04:36</div>
+      </div>
+    
+      <div class="prayer-card ">
+        <div class="p-name">Terbit</div>
+        <div class="p-time font-bakbak">05:56</div>
+      </div>
+    
+      <div class="prayer-card ">
+        <div class="p-name">Shalat Jum'at</div>
+        <div class="p-time font-bakbak">12:22</div>
+      </div>
+    
+      <div class="prayer-card ">
+        <div class="p-name">Ashar</div>
+        <div class="p-time font-bakbak">15:48</div>
+      </div>
+    
+      <div class="prayer-card active">
+        <div class="p-name">Maghrib</div>
+        <div class="p-time font-bakbak">18:41</div>
+      </div>
+    
+      <div class="prayer-card ">
+        <div class="p-name">Isya</div>
+        <div class="p-time font-bakbak">19:57</div>
+      </div>
+    </div>
+
+  <section class="ramadhan-card" id="ramadhan-countdown-card">
+    <div class="ramadhan-top">
+      <div class="ramadhan-title">🌙 Menuju Ramadhan 1448 H</div>
+      <div class="ramadhan-sub" id="ramadhan-target-date">7 Februari 2027</div>
+    </div>
+    <div id="ramadhan-countdown-content"><div class="ramadhan-grid"><div class="ramadhan-box"><div class="ramadhan-num font-bakbak">43</div><div class="ramadhan-unit">Hari</div></div><div class="ramadhan-box"><div class="ramadhan-num font-bakbak">06</div><div class="ramadhan-unit">Jam</div></div><div class="ramadhan-box"><div class="ramadhan-num font-bakbak">53</div><div class="ramadhan-unit">Menit</div></div></div></div>
+  </section>
+
+  <section class="ayyamul-card" id="ayyamul-bidh-card">
+    <div class="ayyamul-top">
+      <div class="ayyamul-title">🌕 Puasa Ayyamul Bidh</div>
+      <div class="ayyamul-sub" id="ayyamul-month-label">13–15 Syaban 1448 H</div>
+    </div>
+    <div class="ayyamul-grid" id="ayyamul-bidh-grid"><div class="ayyamul-box "><div class="ayyamul-hijri">13 Syaban</div><div class="ayyamul-masehi">21 Jan 2027</div><div class="ayyamul-day">Kamis</div></div><div class="ayyamul-box "><div class="ayyamul-hijri">14 Syaban</div><div class="ayyamul-masehi">22 Jan 2027</div><div class="ayyamul-day">Jumat</div></div><div class="ayyamul-box "><div class="ayyamul-hijri">15 Syaban</div><div class="ayyamul-masehi">23 Jan 2027</div><div class="ayyamul-day">Sabtu</div></div></div>
+    <div class="ayyamul-note" id="ayyamul-bidh-note">Jadwal otomatis mengikuti koreksi tanggal Hijriyah (estimasi kalender).</div>
+  </section>
+
+  <div class="finance-mini" onclick="openInfoModal('keuangan')">
+    <div>
+      <div class="f-label">Saldo Akhir Kas Mushola (18–24 Des 2026)</div>
+      <div class="f-val font-bakbak" id="ui-saldo-mini">Rp 8.854.200,-</div>
+    </div>
+    <div class="f-btn">Lihat Laporan →</div>
+  </div>
+
+  <div class="khatib-card" onclick="openInfoModal('khatib')">
+    <div class="kh-badge">🕌 Info Khatib Jum'at</div>
+    <div class="kh-row"><strong>Tanggal:</strong> <span id="ui-kh-tanggal">25 Desember 2026</span></div>
+    <div class="kh-row"><strong>Khatib:</strong> <span id="ui-kh-nama">Ustadz Samsul Arifin, S.Th.I, M.Pd.I</span></div>
+    <div class="kh-row"><strong>Tema:</strong> <span id="ui-kh-tema">Makna Sukses Dalam Pandangan Allah</span></div>
+  </div>
+
+  <div id="ui-kajian-sepekan-section">
+    <div class="section-title"><span>Jadwal Kajian Sepekan</span></div>
+    <div class="kajian-list" id="ui-kajian-home-list">
+      <div class="kajian-item upcoming-highlight">
+        <div class="kajian-item-head">
+          <div>
+            <span class="kajian-hari">Hari Senin</span>
+            <span class="kajian-tanggal"> • 28 Desember 2026</span>
+            <span class="kajian-badge-next">Akan Datang</span>
+          </div>
+          <span class="kajian-waktu">Ba'da Maghrib</span>
+        </div>
+        <div class="kajian-meta"><strong>Pemateri:</strong> Ustadz Syahrullah Hamid, S.Pd.I<br><strong>Tema:</strong> Kajian Senin</div>
+      </div>
+    
+      <div class="kajian-item ">
+        <div class="kajian-item-head">
+          <div>
+            <span class="kajian-hari">Hari Kamis</span>
+            <span class="kajian-tanggal"> • 31 Desember 2026</span>
+            
+          </div>
+          <span class="kajian-waktu">Ba'da Maghrib</span>
+        </div>
+        <div class="kajian-meta"><strong>Pemateri:</strong> Ustadz Nur Asyur<br><strong>Tema:</strong> Kajian Kamis</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ramadhan-carousel-wrap">
+    <div class="rm-carousel-controls">
+      <button type="button" class="rm-carousel-btn" onclick="scrollRamadhanCarousel(-1)" aria-label="Sebelumnya">‹</button>
+      <div class="rm-carousel-title font-bakbak">INFO RAMADHAN 1448 H</div>
+      <button type="button" class="rm-carousel-btn" onclick="scrollRamadhanCarousel(1)" aria-label="Berikutnya">›</button>
+    </div>
+    <div class="rm-carousel-track" id="ui-ramadhan-carousel">
+      <div class="rm-slide" data-rm-idx="0">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Minggu, 7 Februari 2027</div>
+            <div class="rm-date-hijri">1 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="1">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Senin, 8 Februari 2027</div>
+            <div class="rm-date-hijri">2 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="2">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Selasa, 9 Februari 2027</div>
+            <div class="rm-date-hijri">3 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="3">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Rabu, 10 Februari 2027</div>
+            <div class="rm-date-hijri">4 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="4">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Kamis, 11 Februari 2027</div>
+            <div class="rm-date-hijri">5 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="5">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Jumat, 12 Februari 2027</div>
+            <div class="rm-date-hijri">6 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="6">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Sabtu, 13 Februari 2027</div>
+            <div class="rm-date-hijri">7 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="7">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Minggu, 14 Februari 2027</div>
+            <div class="rm-date-hijri">8 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="8">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Senin, 15 Februari 2027</div>
+            <div class="rm-date-hijri">9 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="9">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Selasa, 16 Februari 2027</div>
+            <div class="rm-date-hijri">10 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="10">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Rabu, 17 Februari 2027</div>
+            <div class="rm-date-hijri">11 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="11">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Kamis, 18 Februari 2027</div>
+            <div class="rm-date-hijri">12 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="12">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Jumat, 19 Februari 2027</div>
+            <div class="rm-date-hijri">13 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="13">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Sabtu, 20 Februari 2027</div>
+            <div class="rm-date-hijri">14 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="14">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Minggu, 21 Februari 2027</div>
+            <div class="rm-date-hijri">15 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="15">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Senin, 22 Februari 2027</div>
+            <div class="rm-date-hijri">16 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="16">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Selasa, 23 Februari 2027</div>
+            <div class="rm-date-hijri">17 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="17">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Rabu, 24 Februari 2027</div>
+            <div class="rm-date-hijri">18 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="18">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Kamis, 25 Februari 2027</div>
+            <div class="rm-date-hijri">19 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="19">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Jumat, 26 Februari 2027</div>
+            <div class="rm-date-hijri">20 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="20">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Sabtu, 27 Februari 2027</div>
+            <div class="rm-date-hijri">21 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="21">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Minggu, 28 Februari 2027</div>
+            <div class="rm-date-hijri">22 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="22">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Senin, 1 Maret 2027</div>
+            <div class="rm-date-hijri">23 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="23">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Selasa, 2 Maret 2027</div>
+            <div class="rm-date-hijri">24 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="24">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Rabu, 3 Maret 2027</div>
+            <div class="rm-date-hijri">25 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="25">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Kamis, 4 Maret 2027</div>
+            <div class="rm-date-hijri">26 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="26">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Jumat, 5 Maret 2027</div>
+            <div class="rm-date-hijri">27 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="27">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Sabtu, 6 Maret 2027</div>
+            <div class="rm-date-hijri">28 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="28">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Minggu, 7 Maret 2027</div>
+            <div class="rm-date-hijri">29 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    
+      <div class="rm-slide" data-rm-idx="29">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">Senin, 8 Maret 2027</div>
+            <div class="rm-date-hijri">30 Ramadhan 1448 H</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title"><span>Info Program &amp; Kegiatan</span></div>
+  <div class="program-list" id="ui-program-home-list">
+      <div class="program-pill">
+        <div class="program-left"><div class="program-title">Podcast Lingkaran Rahmat</div></div>
+        <div class="program-right">Bincang-Bincang Santai setiap Sabtu Pagi</div>
+      </div>
+    
+      <div class="program-pill">
+        <div class="program-left"><div class="program-title">Buka Puasa Bersama</div></div>
+        <div class="program-right">Buka puasa sunnah senin kamis </div>
+      </div>
+    </div>
+
+  <div class="section-title"><span>Menu Layanan &amp; Informasi</span></div>
+  <div class="menu-grid">
+    <div class="menu-card" onclick="openInfoModal('jadwal')">
+      <div class="menu-icon">🕒</div>
+      <div class="menu-text"><h3>Jadwal Shalat</h3><p>Metode baku Kemenag</p></div>
+    </div>
+    <div class="menu-card" onclick="openInfoModal('kajian')">
+      <div class="menu-icon">📖</div>
+      <div class="menu-text"><h3>Jadwal Kajian</h3><p>Tambah &amp; lihat kajian</p></div>
+    </div>
+    <div class="menu-card" onclick="openInfoModal('program')">
+      <div class="menu-icon">📋</div>
+      <div class="menu-text"><h3>Info Program</h3><p>Tambah &amp; edit program</p></div>
+    </div>
+    <div class="menu-card" onclick="openInfoModal('infaq')">
+      <div class="menu-icon">💚</div>
+      <div class="menu-text"><h3>Infaq &amp; Sedekah</h3><p>QRIS / Rekening BSI</p></div>
+    </div>
+    <div class="menu-card" onclick="openInfoModal('keuangan')">
+      <div class="menu-icon">📊</div>
+      <div class="menu-text"><h3>Laporan Keuangan</h3><p>Rincian kas mingguan</p></div>
+    </div>
+    <div class="menu-card" onclick="openInfoModal('sosmed')">
+      <div class="menu-icon">🌐</div>
+      <div class="menu-text"><h3>Sosial Media</h3><p>Instagram &amp; YouTube</p></div>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="closeAllModals()">
+    <span class="ico">🏠</span><span>Beranda</span>
+  </button>
+  <button class="nav-btn" onclick="openInfoModal('maps')">
+    <span class="ico">📍</span><span>Maps</span>
+  </button>
+  <button class="nav-qris-wrap" onclick="openInfoModal('infaq')" title="Scan QRIS Mushola Hasan Ali">
+    <div class="nav-qris-btn">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+        <path d="M14 14h3v3h-3z"></path>
+        <path d="M18 18h3v3h-3z"></path>
+        <path d="M14 21h2"></path>
+        <path d="M21 14v2"></path>
+      </svg>
+    </div>
+    <span class="nav-qris-label">QRIS</span>
+  </button>
+  <button class="nav-btn" onclick="openInfoModal('about')">
+    <span class="ico">ℹ️</span><span>About</span>
+  </button>
+  <button class="nav-btn" onclick="openPasswordModal()">
+    <span class="ico">⚙️</span><span>Edit</span>
+  </button>
+</nav>
+
+<div class="modal-backdrop" id="infoModal" onclick="if(event.target===this) closeAllModals()">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h3 id="modalTitle">Detail</h3>
+      <button class="btn-close" onclick="closeAllModals()">Tutup</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="passwordModal" onclick="if(event.target===this) closeAllModals()">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h3>🔒 Akses Menu Edit</h3>
+      <button class="btn-close" onclick="closeAllModals()">Tutup</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-bottom:10px; font-size:0.82rem; color:#cbd5e1;">
+        Masukkan password pengurus untuk mengedit jadwal shalat, info program, jadwal kajian sepekan, info Khatib Jum'at, rekening, dan laporan keuangan Mushola Hasan Ali Digital Hub.
+      </p>
+      <div class="form-group">
+        <label for="adminPasswordInput">Password</label>
+        <input type="password" id="adminPasswordInput" placeholder="Masukkan password...">
+      </div>
+      <div class="error-msg" id="passwordError" style="display: none;">Password salah. Silakan coba lagi.</div>
+      <button class="btn-gold" onclick="verifyPassword()">Masuk ke Menu Edit</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop active" id="editModal" onclick="if(event.target===this) closeAllModals()">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h3>⚙️ Edit Mushola Hasan Ali Digital Hub</h3>
+      <button class="btn-close" onclick="closeAllModals()">Tutup</button>
+    </div>
+    <div class="modal-body">
+      <div class="autosave-badge" id="autosaveStatus">✅ Tersimpan otomatis</div>
+
+      <div class="form-row">
+        <div class="form-group"><label>Nama Mushola</label><input type="text" id="ed-mosque-name" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Lokasi / Kota</label><input type="text" id="ed-city" oninput="autoSaveFromEditor()"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Tagline / Subjudul</label>
+        <input type="text" id="ed-tagline" oninput="autoSaveFromEditor()">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group"><label>Koreksi Hari Hijriyah</label><input type="number" id="ed-hijri-offset" step="1" min="-3" max="3" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Tanggal Hijriyah (Manual)</label><input type="text" id="ed-hijri-manual" placeholder="Kosongkan = Otomatis" oninput="autoSaveFromEditor()"></div>
+      </div>
+
+      <div class="section-title"><span>Koreksi Waktu Shalat (Menit)</span></div>
+      <div class="form-row-3">
+        <div class="form-group"><label>Shubuh</label><input type="number" id="ed-corr-subuh" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Terbit</label><input type="number" id="ed-corr-terbit" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Dzuhur</label><input type="number" id="ed-corr-dzuhur" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Ashar</label><input type="number" id="ed-corr-ashar" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Maghrib</label><input type="number" id="ed-corr-maghrib" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Isya</label><input type="number" id="ed-corr-isya" oninput="autoSaveFromEditor()"></div>
+      </div>
+
+      <div class="section-title"><span>Jadwal Shalat Kemenag (JJ:MM)</span></div>
+      <div class="form-row-3">
+        <div class="form-group"><label>Shubuh</label><input type="time" id="ed-subuh" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Terbit</label><input type="time" id="ed-terbit" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Dzuhur</label><input type="time" id="ed-dzuhur" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Ashar</label><input type="time" id="ed-ashar" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Maghrib</label><input type="time" id="ed-maghrib" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Isya</label><input type="time" id="ed-isya" oninput="autoSaveFromEditor()"></div>
+      </div>
+
+      <div class="section-title"><span>Info Khatib Jum'at</span></div>
+      <div class="form-group"><label>Tanggal</label><input type="text" id="ed-kh-tanggal" oninput="autoSaveFromEditor()"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Khatib</label><input type="text" id="ed-kh-nama" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Tema</label><input type="text" id="ed-kh-tema" oninput="autoSaveFromEditor()"></div>
+      </div>
+
+      <div class="section-title" id="ed-program-section">
+        <span>Info Program &amp; Kegiatan</span>
+        <button type="button" class="pill-btn active" onclick="addProgramRowEditor()">+ Tambah Program</button>
+      </div>
+      <div id="ed-program-list">
+      <div class="ed-kajian-card">
+        <div class="ed-kajian-head"><span>Program #1</span><button type="button" class="btn-del" onclick="tempProgramEditor.splice(0,1);renderProgramEditor();autoSaveFromEditor();">Hapus</button></div>
+        <div class="form-group"><label>Judul</label><input type="text" value="Podcast Lingkaran Rahmat" oninput="tempProgramEditor[0].title=this.value;autoSaveFromEditor();"></div>
+        <div class="form-group" style="margin-bottom:0;"><label>Keterangan</label><textarea rows="2" oninput="tempProgramEditor[0].desc=this.value;autoSaveFromEditor();">Bincang-Bincang Santai setiap Sabtu Pagi</textarea></div>
+      </div>
+    
+      <div class="ed-kajian-card">
+        <div class="ed-kajian-head"><span>Program #2</span><button type="button" class="btn-del" onclick="tempProgramEditor.splice(1,1);renderProgramEditor();autoSaveFromEditor();">Hapus</button></div>
+        <div class="form-group"><label>Judul</label><input type="text" value="Buka Puasa Bersama" oninput="tempProgramEditor[1].title=this.value;autoSaveFromEditor();"></div>
+        <div class="form-group" style="margin-bottom:0;"><label>Keterangan</label><textarea rows="2" oninput="tempProgramEditor[1].desc=this.value;autoSaveFromEditor();">Buka puasa sunnah senin kamis </textarea></div>
+      </div>
+    </div>
+
+      <div class="section-title">
+        <span>Jadwal Kajian Sepekan</span>
+        <button type="button" class="pill-btn active" onclick="addKajianRowEditor()">+ Tambah Kajian</button>
+      </div>
+      <div id="ed-kajian-list">
+      <div class="ed-kajian-card">
+        <div class="ed-kajian-head"><span>Kajian #1</span><button type="button" class="btn-del" onclick="tempKajianEditor.splice(0,1);renderKajianEditor();autoSaveFromEditor();">Hapus</button></div>
+        <div class="form-row">
+          <div class="form-group"><label>Hari</label><input type="text" value="Hari Senin" oninput="tempKajianEditor[0].hari=this.value;autoSaveFromEditor();"></div>
+          <div class="form-group"><label>Tanggal</label><input type="text" value="28 Desember 2026" oninput="tempKajianEditor[0].tanggal=this.value;autoSaveFromEditor();"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Waktu</label><input type="text" value="Ba'da Maghrib" oninput="tempKajianEditor[0].waktu=this.value;autoSaveFromEditor();"></div>
+          <div class="form-group"><label>Pemateri</label><input type="text" value="Ustadz Syahrullah Hamid, S.Pd.I" oninput="tempKajianEditor[0].pemateri=this.value;autoSaveFromEditor();"></div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;"><label>Tema</label><input type="text" value="Kajian Senin" oninput="tempKajianEditor[0].tema=this.value;autoSaveFromEditor();"></div>
+      </div>
+    
+      <div class="ed-kajian-card">
+        <div class="ed-kajian-head"><span>Kajian #2</span><button type="button" class="btn-del" onclick="tempKajianEditor.splice(1,1);renderKajianEditor();autoSaveFromEditor();">Hapus</button></div>
+        <div class="form-row">
+          <div class="form-group"><label>Hari</label><input type="text" value="Hari Kamis" oninput="tempKajianEditor[1].hari=this.value;autoSaveFromEditor();"></div>
+          <div class="form-group"><label>Tanggal</label><input type="text" value="31 Desember 2026" oninput="tempKajianEditor[1].tanggal=this.value;autoSaveFromEditor();"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Waktu</label><input type="text" value="Ba'da Maghrib" oninput="tempKajianEditor[1].waktu=this.value;autoSaveFromEditor();"></div>
+          <div class="form-group"><label>Pemateri</label><input type="text" value="Ustadz Nur Asyur" oninput="tempKajianEditor[1].pemateri=this.value;autoSaveFromEditor();"></div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;"><label>Tema</label><input type="text" value="Kajian Kamis" oninput="tempKajianEditor[1].tema=this.value;autoSaveFromEditor();"></div>
+      </div>
+    </div>
+
+      <div class="section-title"><span>Laporan Keuangan</span></div>
+      <div class="form-group"><label>Periode Laporan</label><input type="text" id="ed-fin-periode" oninput="autoSaveFromEditor()"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Saldo Awal (Rp)</label><input type="number" id="ed-saldo-awal" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Kotak Infaq Jum'at Lalu (Rp)</label><input type="number" id="ed-infaq-jumat" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Infaq dari QRIS (Rp)</label><input type="number" id="ed-infaq-qris" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Total Pengeluaran (Rp)</label><input type="number" id="ed-pengeluaran" oninput="autoSaveFromEditor()"></div>
+      </div>
+      <div class="form-group"><label>Label Infaq QRIS</label><input type="text" id="ed-infaq-qris-label" oninput="autoSaveFromEditor()"></div>
+
+      <div class="section-title"><span>QRIS &amp; Rekening Mushola</span></div>
+      <div class="form-group">
+        <label>Gambar QRIS (Permanen / Terkunci)</label>
+        <div style="font-size:0.74rem;color:#86efac;background:rgba(0,0,0,0.4);border:1px solid #2e7d32;padding:8px 10px;border-radius:10px;">
+          🔒 Kode QRIS (qriscode.jpg) sudah terpasang permanen dan tidak dapat diubah.
+        </div>
+      </div>
+      <div class="form-group"><label>Nama Bank</label><input type="text" id="ed-bank-name" oninput="autoSaveFromEditor()"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Nomor Rekening</label><input type="text" id="ed-bank-num" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Atas Nama</label><input type="text" id="ed-bank-holder" oninput="autoSaveFromEditor()"></div>
+      </div>
+      <div class="form-group"><label>Keterangan Infaq</label><textarea id="ed-infaq" rows="2" oninput="autoSaveFromEditor()"></textarea></div>
+
+      <div class="section-title">
+        <span>Kontak WhatsApp Pengurus</span>
+        <button type="button" class="pill-btn active" onclick="addPengurusWaEditor()">+ Tambah Kontak</button>
+      </div>
+      <div id="ed-pengurus-wa-list">
+      <div class="ed-kajian-card">
+        <div class="ed-kajian-head"><span>Pengurus #1</span><button type="button" class="btn-del" onclick="tempPengurusWaEditor.splice(0,1);renderPengurusWaEditor();autoSaveFromEditor();">Hapus</button></div>
+        <div class="form-row">
+          <div class="form-group"><label>Bidang</label><input type="text" value="Ibadah" oninput="tempPengurusWaEditor[0].bidang=this.value;autoSaveFromEditor();"></div>
+          <div class="form-group"><label>Nama</label><input type="text" value="Pak Feri Hendri" oninput="tempPengurusWaEditor[0].nama=this.value;autoSaveFromEditor();"></div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;"><label>Nomor WA</label><input type="text" value="087874489356" oninput="tempPengurusWaEditor[0].nomor=this.value;autoSaveFromEditor();"></div>
+      </div>
+    </div>
+
+      <div class="section-title"><span>Link &amp; Sosial Media</span></div>
+      <div class="form-group"><label>Link Maps</label><input type="url" id="ed-maps-url" oninput="autoSaveFromEditor()"></div>
+      <div class="form-group"><label>Link YouTube / Live Streaming</label><input type="url" id="ed-live-url" oninput="autoSaveFromEditor()"></div>
+      <div class="form-group"><label>Link Instagram</label><input type="url" id="ed-ig-url" oninput="autoSaveFromEditor()"></div>
+
+      <button class="btn-gold" onclick="saveData()">💾 Simpan &amp; Tutup</button>
+      <button class="btn-secondary" onclick="exportUpdatedHtml()">📥 Download index.html</button>
+      <button class="btn-secondary" onclick="resetDefaultData()">🔄 Reset ke Data Default</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ADMIN_PASS = "MHA$#1234";
+  const STORAGE_KEY = "mha_digital_hub_data_v2";
+  const SOUND_KEY = "mha_sound_enabled_v1";
+  const THEME_KEY = "mha_user_theme_v1";
+  const LOCKED_QRIS_IMG = "qriscode.jpg";
+
+  const HIJRI_MONTHS_ID = [
+    "Muharram", "Safar", "Rabiul Awal", "Rabiul Akhir",
+    "Jumadil Awal", "Jumadil Akhir", "Rajab", "Syaban",
+    "Ramadhan", "Syawal", "Dzulqadah", "Dzulhijjah"
+  ];
+
+  function getHijriDateConsistent(date, offsetDays = 0) {
+    const d = new Date(date.getFullYear(), date.getMonth(), date.getDate() + (Number(offsetDays) || 0));
+    let day = d.getDate(), month = d.getMonth() + 1, year = d.getFullYear();
+    if (month < 3) { year -= 1; month += 12; }
+    const a = Math.floor(year / 100);
+    const b = 2 - a + Math.floor(a / 4);
+    const jd = Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + day + b - 1524;
+    let l = jd - 1948440 + 10632;
+    const n = Math.floor((l - 1) / 10631);
+    l = l - 10631 * n + 354;
+    const j = (Math.floor((10985 - l) / 5316)) * (Math.floor((50 * l) / 17719))
+            + (Math.floor(l / 5670)) * (Math.floor((43 * l) / 15238));
+    l = l - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50))
+        - (Math.floor(j / 16)) * (Math.floor((15238 * j) / 43)) + 29;
+    const hMonth = Math.floor((24 * l) / 709);
+    const hDay = l - Math.floor((709 * hMonth) / 24);
+    const hYear = 30 * n + j - 30;
+    return `${hDay} ${HIJRI_MONTHS_ID[hMonth - 1]} ${hYear} H`;
+  }
+
+  /*__DEFAULT_DATA_START__
+  const defaultData = {
+  "dataVersion": "mha-v2-20261225",
+  "mosqueName": "Mushola Hasan Ali",
+  "city": "Kota Denpasar (WITA)",
+  "theme": "blue-gold",
+  "tagline": "Pusat Informasi, Jadwal Shalat & Kegiatan Mushola",
+  "hijriOffset": 1,
+  "hijriManual": "",
+  "prayerCorrections": {
+    "Subuh": 0,
+    "Terbit": 0,
+    "Dzuhur": 0,
+    "Ashar": 0,
+    "Maghrib": 0,
+    "Isya": 0
+  },
+  "prayers": {
+    "Subuh": "04:36",
+    "Terbit": "05:56",
+    "Dzuhur": "12:22",
+    "Ashar": "15:48",
+    "Maghrib": "18:41",
+    "Isya": "19:57"
+  },
+  "finance": {
+    "periode": "18 – 24 Desember 2026",
+    "saldoAwal": 10737200,
+    "infaqJumat": 2075000,
+    "infaqQrisLabel": "Infaq dari QRIS tgl 18 – 24 Des",
+    "infaqQris": 467000,
+    "pengeluaran": 4425000
+  },
+  "khatibJumat": {
+    "tanggal": "25 Desember 2026",
+    "khatib": "Ustadz Samsul Arifin, S.Th.I, M.Pd.I",
+    "tema": "Makna Sukses Dalam Pandangan Allah"
+  },
+  "programRutin": [
+    {
+      "title": "Podcast Lingkaran Rahmat",
+      "desc": "Bincang-Bincang Santai setiap Sabtu Pagi"
+    },
+    {
+      "title": "Buka Puasa Bersama",
+      "desc": "Buka puasa sunnah senin kamis "
+    }
+  ],
+  "kajianSepekan": [
+    {
+      "hari": "Hari Senin",
+      "tanggal": "28 Desember 2026",
+      "waktu": "Ba'da Maghrib",
+      "pemateri": "Ustadz Syahrullah Hamid, S.Pd.I",
+      "tema": "Kajian Senin"
+    },
+    {
+      "hari": "Hari Kamis",
+      "tanggal": "31 Desember 2026",
+      "waktu": "Ba'da Maghrib",
+      "pemateri": "Ustadz Nur Asyur",
+      "tema": "Kajian Kamis"
+    }
+  ],
+  "qrisImg": "qriscode.jpg",
+  "bankName": "BSI",
+  "bankNum": "7381062807",
+  "bankHolder": "Mushola Hasan Ali Gedung MUI",
+  "infaq": "Silakan scan kode QRIS atau transfer ke rekening resmi Mushola Hasan Ali Gedung MUI.",
+  "pengurusWa": [
+    {
+      "bidang": "Ibadah",
+      "nama": "Pak Feri Hendri",
+      "nomor": "087874489356"
+    }
+  ],
+  "mapsUrl": "https://maps.app.goo.gl/SbRNYvPxVoroxQBm8",
+  "liveUrl": "https://www.youtube.com/@LingkaranRahmat",
+  "adminDigitalWa": "6282341776622",
+  "socialMedia": {
+    "instagram": "https://www.instagram.com/mushollahasanali/",
+    "youtube": "https://www.youtube.com/@LingkaranRahmat"
+  }
+};
+  /*__DEFAULT_DATA_END__*/
+
+  function getFinanceTotals(fin) {
+    const saldoAwal = Number(fin.saldoAwal) || 0;
+    const infaqJumat = Number(fin.infaqJumat) || 0;
+    const infaqQris = Number(fin.infaqQris) || 0;
+    const totalPemasukan = infaqJumat + infaqQris;
+    const totalSaldoDanMasuk = saldoAwal + totalPemasukan;
+    const pengeluaran = Number(fin.pengeluaran) || 0;
+    const saldoAkhir = totalSaldoDanMasuk - pengeluaran;
+    return { saldoAwal, infaqJumat, infaqQris, totalPemasukan, totalSaldoDanMasuk, pengeluaran, saldoAkhir };
+  }
+
+  function formatAngka(num) { return (Number(num) || 0).toLocaleString("id-ID"); }
+  function formatRupiahDash(num) { return "Rp " + formatAngka(num) + ",-"; }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function persistData() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...appData, qrisImg: LOCKED_QRIS_IMG })); } catch (e) {}
+  }
+
+  function loadData() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.dataVersion === defaultData.dataVersion) {
+          return {
+            ...defaultData,
+            ...parsed,
+            qrisImg: LOCKED_QRIS_IMG,
+            theme: localStorage.getItem(THEME_KEY) || parsed.theme || defaultData.theme,
+            finance: { ...defaultData.finance, ...(parsed.finance || {}) },
+            prayers: { ...defaultData.prayers, ...(parsed.prayers || {}) },
+            prayerCorrections: { ...defaultData.prayerCorrections, ...(parsed.prayerCorrections || {}) },
+            socialMedia: { ...defaultData.socialMedia, ...(parsed.socialMedia || {}) }
+          };
+        }
+      }
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(defaultData));
+  }
+
+  let appData = loadData();
+  let tempProgramEditor = [];
+  let tempKajianEditor = [];
+  let tempPengurusWaEditor = [];
+  let soundEnabled = localStorage.getItem(SOUND_KEY) !== "false";
+  let lastNotifiedKey = "";
+  let audioCtx = null;
+
+  function ensureAudioContext() {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+  }
+
+  function playBeepPattern() {
+    if (!soundEnabled) return;
+    ensureAudioContext();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    [{ start: 0, dur: 0.16, freq: 880 }, { start: 0.24, dur: 0.16, freq: 880 }, { start: 0.48, dur: 0.32, freq: 1046.5 }].forEach(b => {
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(b.freq, now + b.start);
+      gain.gain.setValueAtTime(0.0001, now + b.start);
+      gain.gain.exponentialRampToValueAtTime(0.28, now + b.start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + b.start + b.dur);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now + b.start); osc.stop(now + b.start + b.dur + 0.02);
+    });
+  }
+
+  function setSoundMode(enabled) {
+    soundEnabled = Boolean(enabled);
+    localStorage.setItem(SOUND_KEY, String(soundEnabled));
+    if (soundEnabled) ensureAudioContext();
+    updateSoundUI();
+  }
+
+  function testBeep() {
+    if (!soundEnabled) { alert("Mode Silent sedang aktif."); return; }
+    playBeepPattern();
+    showPrayerToast("Tes Notifikasi Beep", "Suara pengingat waktu shalat aktif");
+  }
+
+  function updateSoundUI() {
+    document.getElementById("soundStatusText").innerHTML = soundEnabled
+      ? '🔔 Notif Beep: <strong>Bunyi</strong>'
+      : '🔕 Notif Beep: <strong>Silent</strong>';
+    document.getElementById("btnSoundOn").className = "pill-btn" + (soundEnabled ? " active" : "");
+    document.getElementById("btnSoundOff").className = "pill-btn" + (!soundEnabled ? " silent-active" : "");
+  }
+
+  function showPrayerToast(title, sub) {
+    document.getElementById("toastTitle").textContent = title;
+    document.getElementById("toastSub").textContent = sub;
+    document.getElementById("prayerToast").classList.add("show");
+  }
+  function dismissToast() { document.getElementById("prayerToast").classList.remove("show"); }
+
+  function setTheme(themeName) {
+    appData.theme = ["green-gold", "black-gold", "blue-gold"].includes(themeName) ? themeName : "blue-gold";
+    try { localStorage.setItem(THEME_KEY, appData.theme); } catch (e) {}
+    persistData();
+    applyTheme();
+  }
+
+  function applyTheme() {
+    const t = appData.theme || "blue-gold";
+    document.body.setAttribute("data-theme", t);
+    document.getElementById("btnThemeGreen").className = "pill-btn" + (t === "green-gold" ? " active" : "");
+    document.getElementById("btnThemeBlack").className = "pill-btn" + (t === "black-gold" ? " active" : "");
+    document.getElementById("btnThemeBlue").className = "pill-btn" + (t === "blue-gold" ? " active" : "");
+  }
+
+  function renderProgramHome() {
+    const container = document.getElementById("ui-program-home-list");
+    const list = appData.programRutin || [];
+    container.innerHTML = list.length ? list.map(item => `
+      <div class="program-pill">
+        <div class="program-left"><div class="program-title">${escapeHtml(item.title)}</div></div>
+        <div class="program-right">${escapeHtml(item.desc)}</div>
+      </div>
+    `).join("") : `<div class="kajian-item"><div class="kajian-meta">Belum ada info program.</div></div>`;
+  }
+
+  function renderKajianHome() {
+    const container = document.getElementById("ui-kajian-home-list");
+    const list = appData.kajianSepekan || [];
+    container.innerHTML = list.length ? list.map((item, idx) => `
+      <div class="kajian-item ${idx === 0 ? "upcoming-highlight" : ""}">
+        <div class="kajian-item-head">
+          <div>
+            <span class="kajian-hari">${escapeHtml(item.hari)}</span>
+            ${item.tanggal ? `<span class="kajian-tanggal"> • ${escapeHtml(item.tanggal)}</span>` : ""}
+            ${idx === 0 ? `<span class="kajian-badge-next">Akan Datang</span>` : ""}
+          </div>
+          <span class="kajian-waktu">${escapeHtml(item.waktu)}</span>
+        </div>
+        <div class="kajian-meta"><strong>Pemateri:</strong> ${escapeHtml(item.pemateri)}<br><strong>Tema:</strong> ${escapeHtml(item.tema)}</div>
+      </div>
+    `).join("") : `<div class="kajian-item"><div class="kajian-meta">Belum ada jadwal kajian.</div></div>`;
+  }
+
+  function hijriToGregorianDate(hYear, hMonth, hDay) {
+    const jd = Math.floor((11 * hYear + 3) / 30) + 354 * hYear + 30 * hMonth - Math.floor((hMonth - 1) / 2) + hDay + 1948440 - 385;
+    let l = jd + 68569;
+    const n = Math.floor((4 * l) / 146097);
+    l = l - Math.floor((146097 * n + 3) / 4);
+    const i = Math.floor((4000 * (l + 1)) / 1461001);
+    l = l - Math.floor((1461 * i) / 4) + 31;
+    const j = Math.floor((80 * l) / 2447);
+    const day = l - Math.floor((2447 * j) / 80);
+    l = Math.floor(j / 11);
+    return new Date(100 * (n - 49) + i + l, (j + 2 - 12 * l) - 1, day, 0, 0, 0);
+  }
+
+  function buildDefaultRamadhanSchedule(offsetDays = 0) {
+    const start = hijriToGregorianDate(1448, 9, 1);
+    start.setDate(start.getDate() - (Number(offsetDays) || 0));
+    return Array.from({ length: 30 }, (_, i) => {
+      const day = i + 1;
+      const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      return {
+        ke: day,
+        hari: d.toLocaleDateString("id-ID", { weekday: "long" }),
+        masehi: d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }),
+        hijri: `${day} Ramadhan 1448 H`,
+        shubuh: { penceramah: "-", tema: "-" },
+        tarawih: { penceramah: "-", tema: "-" }
+      };
+    });
+  }
+
+  let currentRmIndex = 0;
+  function renderRamadhanCarousel() {
+    const track = document.getElementById("ui-ramadhan-carousel");
+    if (!track) return;
+    const list = buildDefaultRamadhanSchedule(appData.hijriOffset);
+    track.innerHTML = list.map((item, idx) => `
+      <div class="rm-slide" data-rm-idx="${idx}">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">${escapeHtml(item.hari)}, ${escapeHtml(item.masehi)}</div>
+            <div class="rm-date-hijri">${escapeHtml(item.hijri)}</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function scrollRamadhanCarousel(dir) {
+    const track = document.getElementById("ui-ramadhan-carousel");
+    if (!track) return;
+    currentRmIndex = Math.max(0, Math.min(29, currentRmIndex + dir));
+    track.scrollTo({ left: currentRmIndex * (track.clientWidth + 10), behavior: "smooth" });
+  }
+
+  function addMinutesToHHMM(hhmm, offsetMin) {
+    const [h, m] = (hhmm || "00:00").split(":").map(Number);
+    const total = ((h * 60 + m + (Number(offsetMin) || 0)) % 1440 + 1440) % 1440;
+    return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+  }
+  function getCorrectedPrayerTime(name) {
+    return addMinutesToHHMM(appData.prayers[name] || "00:00", (appData.prayerCorrections && appData.prayerCorrections[name]) || 0);
+  }
+  function parseTimeToMinutes(hhmm) { const [h, m] = (hhmm || "00:00").split(":").map(Number); return h * 60 + m; }
+  function getDisplayPrayerName(name, dateObj) {
+    if (name === "Subuh") return "Shubuh";
+    if (name === "Dzuhur" && (dateObj || new Date()).getDay() === 5) return "Shalat Jum'at";
+    return name;
+  }
+
+  function updateRamadhanCountdown(now) {
+    const content = document.getElementById("ramadhan-countdown-content");
+    const targetLabel = document.getElementById("ramadhan-target-date");
+    const offset = Number(appData.hijriOffset) || 0;
+    const targetDate = hijriToGregorianDate(1448, 9, 1);
+    targetDate.setDate(targetDate.getDate() - offset);
+    if (targetLabel) targetLabel.textContent = targetDate.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    const diffMs = targetDate.getTime() - now.getTime();
+    if (diffMs <= 0) { content.innerHTML = `<div class="ramadhan-welcome font-bakbak">Marhaban ya Ramadhan</div>`; return; }
+    const totalMinutes = Math.floor(diffMs / 60000);
+    const days = Math.floor(totalMinutes / 1440);
+    const hours = String(Math.floor((totalMinutes % 1440) / 60)).padStart(2, "0");
+    const minutes = String(totalMinutes % 60).padStart(2, "0");
+    content.innerHTML = `<div class="ramadhan-grid"><div class="ramadhan-box"><div class="ramadhan-num font-bakbak">${days}</div><div class="ramadhan-unit">Hari</div></div><div class="ramadhan-box"><div class="ramadhan-num font-bakbak">${hours}</div><div class="ramadhan-unit">Jam</div></div><div class="ramadhan-box"><div class="ramadhan-num font-bakbak">${minutes}</div><div class="ramadhan-unit">Menit</div></div></div>`;
+  }
+
+  function updateAyyamulBidh(now) {
+    const grid = document.getElementById("ayyamul-bidh-grid");
+    const label = document.getElementById("ayyamul-month-label");
+    if (!grid || !label) return;
+    const offset = Number(appData.hijriOffset) || 0;
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const targetMonth = 8, targetYear = 1448;
+    label.textContent = `13–15 ${HIJRI_MONTHS_ID[targetMonth - 1]} ${targetYear} H`;
+    grid.innerHTML = [13, 14, 15].map(hDay => {
+      const gDate = hijriToGregorianDate(targetYear, targetMonth, hDay);
+      gDate.setDate(gDate.getDate() - offset);
+      const isToday = gDate.getTime() === todayStart.getTime();
+      return `<div class="ayyamul-box ${isToday ? "today" : ""}"><div class="ayyamul-hijri">${hDay} ${HIJRI_MONTHS_ID[targetMonth - 1]}</div><div class="ayyamul-masehi">${gDate.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })}</div><div class="ayyamul-day">${isToday ? "★ Hari Ini" : gDate.toLocaleDateString("id-ID", { weekday: "long" })}</div></div>`;
+    }).join("");
+  }
+
+  function updateClockAndPrayers() {
+    const now = new Date();
+    document.getElementById("live-date").textContent = now.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    document.getElementById("live-hijri").textContent = (appData.hijriManual || "").trim() || getHijriDateConsistent(now, appData.hijriOffset);
+    const hhNow = String(now.getHours()).padStart(2, "0"), mmNow = String(now.getMinutes()).padStart(2, "0"), ssNow = String(now.getSeconds()).padStart(2, "0");
+    document.getElementById("live-clock").textContent = `${hhNow}:${mmNow}:${ssNow}`;
+    const currentHHMM = `${hhNow}:${mmNow}`;
+    const currentSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+    const order = ["Subuh", "Terbit", "Dzuhur", "Ashar", "Maghrib", "Isya"];
+    const mainPrayers = ["Subuh", "Dzuhur", "Ashar", "Maghrib", "Isya"];
+
+    if (now.getSeconds() <= 5) {
+      for (const name of mainPrayers) {
+        if (getCorrectedPrayerTime(name) === currentHHMM) {
+          const key = `${now.toISOString().slice(0, 10)}_${name}_${currentHHMM}`;
+          if (lastNotifiedKey !== key) {
+            lastNotifiedKey = key;
+            showPrayerToast(`Waktu Shalat ${getDisplayPrayerName(name, now)}`, `${appData.mosqueName} • ${currentHHMM} WITA`);
+            if (soundEnabled) playBeepPattern();
+          }
+        }
+      }
+    }
+
+    let nextName = "Subuh", nextDiff = 0, found = false;
+    for (const name of mainPrayers) {
+      const pSec = parseTimeToMinutes(getCorrectedPrayerTime(name)) * 60;
+      if (pSec > currentSec) { nextName = name; nextDiff = pSec - currentSec; found = true; break; }
+    }
+    if (!found) nextDiff = (24 * 3600 - currentSec) + parseTimeToMinutes(getCorrectedPrayerTime("Subuh")) * 60;
+
+    document.getElementById("next-prayer-name").textContent = getDisplayPrayerName(nextName, now);
+    document.getElementById("next-prayer-countdown").textContent = `${String(Math.floor(nextDiff / 3600)).padStart(2, "0")}:${String(Math.floor((nextDiff % 3600) / 60)).padStart(2, "0")}:${String(nextDiff % 60).padStart(2, "0")}`;
+
+    updateRamadhanCountdown(now);
+    updateAyyamulBidh(now);
+
+    document.getElementById("prayer-grid").innerHTML = order.map(name => `
+      <div class="prayer-card ${name === nextName ? "active" : ""}">
+        <div class="p-name">${getDisplayPrayerName(name, now)}</div>
+        <div class="p-time font-bakbak">${getCorrectedPrayerTime(name)}</div>
+      </div>
+    `).join("");
+  }
+
+  function renderFinanceReportHtml() {
+    const f = appData.finance || defaultData.finance;
+    const t = getFinanceTotals(f);
+    return `
+      <div class="fin-report-card">
+        <div class="fin-report-title">LAPORAN KEUANGAN MUSHOLLAH HASAN ALI</div>
+        <div class="fin-report-period">Periode: ${escapeHtml(f.periode)}</div>
+        <div class="fin-line"><span><strong>Saldo awal:</strong></span><span class="val-green">${formatRupiahDash(t.saldoAwal)}</span></div>
+        <div class="fin-sub-heading">Pemasukan:</div>
+        <ul class="fin-sub-list">
+          <li><span>· Kotak infaq Jum'at lalu:</span><span class="val-green">${formatRupiahDash(t.infaqJumat)}</span></li>
+          <li><span>· ${escapeHtml(f.infaqQrisLabel || "Infaq dari QRIS")}:</span><span class="val-green">${formatRupiahDash(t.infaqQris)}</span></li>
+        </ul>
+        <div class="fin-total-box">
+          <div class="fin-line"><span><strong>Total saldo awal dan pemasukan:</strong></span><span class="val-green">${formatRupiahDash(t.totalSaldoDanMasuk)}</span></div>
+          <div class="fin-line"><span><strong>Total pengeluaran:</strong></span><span class="val-green">${formatRupiahDash(t.pengeluaran)}</span></div>
+          <div class="fin-line"><span><strong>Saldo akhir:</strong></span><span class="val-green">${formatRupiahDash(t.saldoAkhir)}</span></div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderUI() {
+    applyTheme();
+    document.getElementById("ui-mosque-name").textContent = appData.mosqueName;
+    document.getElementById("ui-city").textContent = appData.city;
+    document.getElementById("ui-tagline").textContent = appData.tagline;
+    const t = getFinanceTotals(appData.finance || defaultData.finance);
+    document.getElementById("ui-saldo-mini").textContent = formatRupiahDash(t.saldoAkhir);
+    document.getElementById("ui-kh-tanggal").textContent = appData.khatibJumat.tanggal || "-";
+    document.getElementById("ui-kh-nama").textContent = appData.khatibJumat.khatib || "-";
+    document.getElementById("ui-kh-tema").textContent = appData.khatibJumat.tema || "-";
+    renderProgramHome();
+    renderKajianHome();
+    renderRamadhanCarousel();
+    updateSoundUI();
+    updateClockAndPrayers();
+  }
+
+  function closeAllModals() { document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("active")); }
+
+  function copyRekening() {
+    const num = (appData.bankNum || "").trim();
+    if (navigator.clipboard && num) navigator.clipboard.writeText(num).then(() => alert("Nomor rekening " + num + " berhasil disalin!"));
+    else alert("Nomor rekening: " + num);
+  }
+
+  function openInfoModal(key) {
+    closeAllModals();
+    const map = {
+      jadwal: {
+        title: "🕒 Jadwal Shalat Kemenag",
+        body: `<div class="detail-box">• Shubuh: ${getCorrectedPrayerTime("Subuh")} WITA\n• Terbit: ${getCorrectedPrayerTime("Terbit")} WITA\n• ${getDisplayPrayerName("Dzuhur", new Date())}: ${getCorrectedPrayerTime("Dzuhur")} WITA\n• Ashar: ${getCorrectedPrayerTime("Ashar")} WITA\n• Maghrib: ${getCorrectedPrayerTime("Maghrib")} WITA\n• Isya: ${getCorrectedPrayerTime("Isya")} WITA</div>`
+      },
+      kajian: {
+        title: "📖 Jadwal Kajian Sepekan",
+        body: `<div class="kajian-list">${(appData.kajianSepekan || []).map(item => `<div class="kajian-item"><div class="kajian-item-head"><span class="kajian-hari">${escapeHtml(item.hari)}</span><span class="kajian-waktu">${escapeHtml(item.waktu)}</span></div><div class="kajian-meta"><strong>Pemateri:</strong> ${escapeHtml(item.pemateri)}<br><strong>Tema:</strong> ${escapeHtml(item.tema)}</div></div>`).join("")}</div>`
+      },
+      program: {
+        title: "📋 Info Program & Kegiatan",
+        body: `<div class="program-list">${(appData.programRutin || []).map(item => `<div class="program-pill"><div class="program-left"><div class="program-title">${escapeHtml(item.title)}</div></div><div class="program-right">${escapeHtml(item.desc)}</div></div>`).join("")}</div>`
+      },
+      khatib: {
+        title: "🕌 Info Khatib Jum'at",
+        body: `<div class="khatib-card" style="margin-bottom:0;"><div class="kh-badge">Jadwal Shalat Jum'at</div><div class="kh-row"><strong>Tanggal:</strong> ${escapeHtml(appData.khatibJumat.tanggal)}</div><div class="kh-row"><strong>Khatib:</strong> ${escapeHtml(appData.khatibJumat.khatib)}</div><div class="kh-row"><strong>Tema:</strong> ${escapeHtml(appData.khatibJumat.tema)}</div></div>`
+      },
+      infaq: {
+        title: "💚 QRIS & Rekening Mushola",
+        body: `
+          <div class="detail-box">${escapeHtml(appData.infaq)}</div>
+          <div class="qris-display">
+            <div class="qris-img-box"><img src="${LOCKED_QRIS_IMG}" alt="QRIS Mushola Hasan Ali"></div>
+            <div class="qris-bank-info">
+              <div class="bank-name">A/n ${escapeHtml(appData.bankHolder)}</div>
+              <div class="bank-num">${escapeHtml(appData.bankName)}: ${escapeHtml(appData.bankNum)}</div>
+            </div>
+            <button class="btn-gold" onclick="copyRekening()">📋 Salin Nomor Rekening BSI</button>
+          </div>`
+      },
+      keuangan: {
+        title: "📊 Laporan Keuangan",
+        body: renderFinanceReportHtml()
+      },
+      maps: {
+        title: "📍 Lokasi Maps Mushola",
+        body: `<div class="detail-box" style="text-align:center;"><strong>Mushola Hasan Ali Gedung MUI</strong>\nBuka lokasi melalui Google Maps.</div><a class="btn-gold" href="${escapeHtml(appData.mapsUrl)}" target="_blank" rel="noopener">🗺️ Buka Google Maps</a>`
+      },
+      sosmed: {
+        title: "🌐 Sosial Media",
+        body: `
+          <div class="kajian-list">
+            <div class="kajian-item">
+              <div class="kajian-meta"><strong>Instagram</strong> — @mushollahasanali</div>
+              <a class="wa-contact-btn" href="${escapeHtml((appData.socialMedia && appData.socialMedia.instagram) || "https://www.instagram.com/mushollahasanali/")}" target="_blank" rel="noopener">Buka Instagram</a>
+            </div>
+            <div class="kajian-item">
+              <div class="kajian-meta"><strong>YouTube</strong> — @LingkaranRahmat</div>
+              <a class="wa-contact-btn" href="${escapeHtml((appData.socialMedia && appData.socialMedia.youtube) || "https://www.youtube.com/@LingkaranRahmat")}" target="_blank" rel="noopener">Buka YouTube</a>
+            </div>
+          </div>`
+      },
+      about: {
+        title: "ℹ️ About",
+        body: `<div class="detail-box" style="text-align:center;line-height:1.7;"><strong style="color:var(--accent-gold);font-size:1rem;">Mushola Hasan Ali Digital Hub</strong>\nPusat Informasi, Jadwal Shalat & Kegiatan Mushola</div><a class="btn-gold" href="https://wa.me/${(appData.adminDigitalWa || "6282341776622").replace(/[^0-9]/g, "")}" target="_blank" rel="noopener">Chat Admin</a>`
+      }
+    };
+    document.getElementById("modalTitle").textContent = map[key].title;
+    document.getElementById("modalBody").innerHTML = map[key].body;
+    document.getElementById("infoModal").classList.add("active");
+  }
+
+  function openPasswordModal() {
+    closeAllModals();
+    document.getElementById("adminPasswordInput").value = "";
+    document.getElementById("passwordError").style.display = "none";
+    document.getElementById("passwordModal").classList.add("active");
+  }
+
+  document.getElementById("adminPasswordInput").addEventListener("keydown", e => { if (e.key === "Enter") verifyPassword(); });
+
+  function verifyPassword() {
+    if (document.getElementById("adminPasswordInput").value === ADMIN_PASS) openEditModal();
+    else document.getElementById("passwordError").style.display = "block";
+  }
+
+  function renderProgramEditor() {
+    document.getElementById("ed-program-list").innerHTML = tempProgramEditor.map((item, idx) => `
+      <div class="ed-kajian-card">
+        <div class="ed-kajian-head"><span>Program #${idx + 1}</span><button type="button" class="btn-del" onclick="tempProgramEditor.splice(${idx},1);renderProgramEditor();autoSaveFromEditor();">Hapus</button></div>
+        <div class="form-group"><label>Judul</label><input type="text" value="${escapeHtml(item.title)}" oninput="tempProgramEditor[${idx}].title=this.value;autoSaveFromEditor();"></div>
+        <div class="form-group" style="margin-bottom:0;"><label>Keterangan</label><textarea rows="2" oninput="tempProgramEditor[${idx}].desc=this.value;autoSaveFromEditor();">${escapeHtml(item.desc)}</textarea></div>
+      </div>
+    `).join("");
+  }
+  function addProgramRowEditor() { tempProgramEditor.push({ title: "", desc: "" }); renderProgramEditor(); autoSaveFromEditor(); }
+
+  function renderKajianEditor() {
+    document.getElementById("ed-kajian-list").innerHTML = tempKajianEditor.map((item, idx) => `
+      <div class="ed-kajian-card">
+        <div class="ed-kajian-head"><span>Kajian #${idx + 1}</span><button type="button" class="btn-del" onclick="tempKajianEditor.splice(${idx},1);renderKajianEditor();autoSaveFromEditor();">Hapus</button></div>
+        <div class="form-row">
+          <div class="form-group"><label>Hari</label><input type="text" value="${escapeHtml(item.hari)}" oninput="tempKajianEditor[${idx}].hari=this.value;autoSaveFromEditor();"></div>
+          <div class="form-group"><label>Tanggal</label><input type="text" value="${escapeHtml(item.tanggal || "")}" oninput="tempKajianEditor[${idx}].tanggal=this.value;autoSaveFromEditor();"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Waktu</label><input type="text" value="${escapeHtml(item.waktu)}" oninput="tempKajianEditor[${idx}].waktu=this.value;autoSaveFromEditor();"></div>
+          <div class="form-group"><label>Pemateri</label><input type="text" value="${escapeHtml(item.pemateri)}" oninput="tempKajianEditor[${idx}].pemateri=this.value;autoSaveFromEditor();"></div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;"><label>Tema</label><input type="text" value="${escapeHtml(item.tema)}" oninput="tempKajianEditor[${idx}].tema=this.value;autoSaveFromEditor();"></div>
+      </div>
+    `).join("");
+  }
+  function addKajianRowEditor() { tempKajianEditor.push({ hari: "Hari Jum'at", tanggal: "", waktu: "Ba'da Maghrib", pemateri: "", tema: "" }); renderKajianEditor(); autoSaveFromEditor(); }
+
+  function renderPengurusWaEditor() {
+    document.getElementById("ed-pengurus-wa-list").innerHTML = tempPengurusWaEditor.map((item, idx) => `
+      <div class="ed-kajian-card">
+        <div class="ed-kajian-head"><span>Pengurus #${idx + 1}</span><button type="button" class="btn-del" onclick="tempPengurusWaEditor.splice(${idx},1);renderPengurusWaEditor();autoSaveFromEditor();">Hapus</button></div>
+        <div class="form-row">
+          <div class="form-group"><label>Bidang</label><input type="text" value="${escapeHtml(item.bidang)}" oninput="tempPengurusWaEditor[${idx}].bidang=this.value;autoSaveFromEditor();"></div>
+          <div class="form-group"><label>Nama</label><input type="text" value="${escapeHtml(item.nama)}" oninput="tempPengurusWaEditor[${idx}].nama=this.value;autoSaveFromEditor();"></div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;"><label>Nomor WA</label><input type="text" value="${escapeHtml(item.nomor)}" oninput="tempPengurusWaEditor[${idx}].nomor=this.value;autoSaveFromEditor();"></div>
+      </div>
+    `).join("");
+  }
+  function addPengurusWaEditor() { tempPengurusWaEditor.push({ bidang: "", nama: "", nomor: "" }); renderPengurusWaEditor(); autoSaveFromEditor(); }
+
+  function openEditModal() {
+    closeAllModals();
+    const f = appData.finance || defaultData.finance;
+    document.getElementById("ed-mosque-name").value = appData.mosqueName;
+    document.getElementById("ed-city").value = appData.city;
+    document.getElementById("ed-tagline").value = appData.tagline;
+    document.getElementById("ed-hijri-offset").value = appData.hijriOffset || 0;
+    document.getElementById("ed-hijri-manual").value = appData.hijriManual || "";
+    const c = appData.prayerCorrections || {};
+    document.getElementById("ed-corr-subuh").value = c.Subuh || 0;
+    document.getElementById("ed-corr-terbit").value = c.Terbit || 0;
+    document.getElementById("ed-corr-dzuhur").value = c.Dzuhur || 0;
+    document.getElementById("ed-corr-ashar").value = c.Ashar || 0;
+    document.getElementById("ed-corr-maghrib").value = c.Maghrib || 0;
+    document.getElementById("ed-corr-isya").value = c.Isya || 0;
+    document.getElementById("ed-subuh").value = appData.prayers.Subuh;
+    document.getElementById("ed-terbit").value = appData.prayers.Terbit;
+    document.getElementById("ed-dzuhur").value = appData.prayers.Dzuhur;
+    document.getElementById("ed-ashar").value = appData.prayers.Ashar;
+    document.getElementById("ed-maghrib").value = appData.prayers.Maghrib;
+    document.getElementById("ed-isya").value = appData.prayers.Isya;
+    document.getElementById("ed-kh-tanggal").value = appData.khatibJumat.tanggal || "";
+    document.getElementById("ed-kh-nama").value = appData.khatibJumat.khatib || "";
+    document.getElementById("ed-kh-tema").value = appData.khatibJumat.tema || "";
+    tempProgramEditor = JSON.parse(JSON.stringify(appData.programRutin || [])); renderProgramEditor();
+    tempKajianEditor = JSON.parse(JSON.stringify(appData.kajianSepekan || [])); renderKajianEditor();
+    tempPengurusWaEditor = JSON.parse(JSON.stringify(appData.pengurusWa || [])); renderPengurusWaEditor();
+    document.getElementById("ed-fin-periode").value = f.periode || "";
+    document.getElementById("ed-saldo-awal").value = f.saldoAwal || 0;
+    document.getElementById("ed-infaq-jumat").value = f.infaqJumat || 0;
+    document.getElementById("ed-infaq-qris").value = f.infaqQris || 0;
+    document.getElementById("ed-pengeluaran").value = f.pengeluaran || 0;
+    document.getElementById("ed-infaq-qris-label").value = f.infaqQrisLabel || "";
+    document.getElementById("ed-bank-name").value = appData.bankName || "BSI";
+    document.getElementById("ed-bank-num").value = appData.bankNum || "7381062807";
+    document.getElementById("ed-bank-holder").value = appData.bankHolder || "Mushola Hasan Ali Gedung MUI";
+    document.getElementById("ed-infaq").value = appData.infaq || "";
+    document.getElementById("ed-maps-url").value = appData.mapsUrl || "";
+    document.getElementById("ed-live-url").value = appData.liveUrl || "";
+    document.getElementById("ed-ig-url").value = (appData.socialMedia && appData.socialMedia.instagram) || "";
+    document.getElementById("editModal").classList.add("active");
+  }
+
+  function collectEditorData() {
+    appData = {
+      ...appData,
+      mosqueName: document.getElementById("ed-mosque-name").value.trim() || defaultData.mosqueName,
+      city: document.getElementById("ed-city").value.trim() || defaultData.city,
+      tagline: document.getElementById("ed-tagline").value.trim() || defaultData.tagline,
+      hijriOffset: Number(document.getElementById("ed-hijri-offset").value) || 0,
+      hijriManual: document.getElementById("ed-hijri-manual").value.trim(),
+      prayerCorrections: {
+        Subuh: Number(document.getElementById("ed-corr-subuh").value) || 0,
+        Terbit: Number(document.getElementById("ed-corr-terbit").value) || 0,
+        Dzuhur: Number(document.getElementById("ed-corr-dzuhur").value) || 0,
+        Ashar: Number(document.getElementById("ed-corr-ashar").value) || 0,
+        Maghrib: Number(document.getElementById("ed-corr-maghrib").value) || 0,
+        Isya: Number(document.getElementById("ed-corr-isya").value) || 0
+      },
+      prayers: {
+        Subuh: document.getElementById("ed-subuh").value || defaultData.prayers.Subuh,
+        Terbit: document.getElementById("ed-terbit").value || defaultData.prayers.Terbit,
+        Dzuhur: document.getElementById("ed-dzuhur").value || defaultData.prayers.Dzuhur,
+        Ashar: document.getElementById("ed-ashar").value || defaultData.prayers.Ashar,
+        Maghrib: document.getElementById("ed-maghrib").value || defaultData.prayers.Maghrib,
+        Isya: document.getElementById("ed-isya").value || defaultData.prayers.Isya
+      },
+      khatibJumat: {
+        tanggal: document.getElementById("ed-kh-tanggal").value.trim(),
+        khatib: document.getElementById("ed-kh-nama").value.trim(),
+        tema: document.getElementById("ed-kh-tema").value.trim()
+      },
+      programRutin: tempProgramEditor.filter(i => i.title.trim() || i.desc.trim()),
+      kajianSepekan: tempKajianEditor.filter(i => i.hari.trim() || i.pemateri.trim() || i.tema.trim()),
+      pengurusWa: tempPengurusWaEditor.filter(i => i.bidang.trim() || i.nama.trim() || i.nomor.trim()),
+      finance: {
+        periode: document.getElementById("ed-fin-periode").value.trim(),
+        saldoAwal: Number(document.getElementById("ed-saldo-awal").value) || 0,
+        infaqJumat: Number(document.getElementById("ed-infaq-jumat").value) || 0,
+        infaqQrisLabel: document.getElementById("ed-infaq-qris-label").value.trim() || "Infaq dari QRIS",
+        infaqQris: Number(document.getElementById("ed-infaq-qris").value) || 0,
+        pengeluaran: Number(document.getElementById("ed-pengeluaran").value) || 0
+      },
+      qrisImg: LOCKED_QRIS_IMG,
+      bankName: document.getElementById("ed-bank-name").value.trim() || "BSI",
+      bankNum: document.getElementById("ed-bank-num").value.trim() || "7381062807",
+      bankHolder: document.getElementById("ed-bank-holder").value.trim() || "Mushola Hasan Ali Gedung MUI",
+      infaq: document.getElementById("ed-infaq").value,
+      mapsUrl: document.getElementById("ed-maps-url").value.trim() || defaultData.mapsUrl,
+      liveUrl: document.getElementById("ed-live-url").value.trim() || defaultData.liveUrl,
+      socialMedia: {
+        instagram: document.getElementById("ed-ig-url").value.trim() || defaultData.socialMedia.instagram,
+        youtube: document.getElementById("ed-live-url").value.trim() || defaultData.socialMedia.youtube
+      }
+    };
+  }
+
+  let autoSaveTimer = null;
+  function autoSaveFromEditor() {
+    clearTimeout(autoSaveTimer);
+    autoSaveTimer = setTimeout(() => { collectEditorData(); persistData(); renderUI(); }, 250);
+  }
+
+  function saveData() {
+    clearTimeout(autoSaveTimer);
+    collectEditorData();
+    persistData();
+    renderUI();
+    closeAllModals();
+    alert("Perubahan berhasil disimpan!");
+  }
+
+  function exportUpdatedHtml() {
+    clearTimeout(autoSaveTimer);
+    collectEditorData();
+    const rawHtml = document.documentElement.outerHTML;
+    const s = rawHtml.indexOf("/*__DEFAULT_DATA_START__*/"), e = rawHtml.indexOf("/*__DEFAULT_DATA_END__*/");
+    let fullHtml = "<!DOCTYPE html>\n" + rawHtml;
+    if (s !== -1 && e !== -1) {
+      const exportData = { ...appData, qrisImg: LOCKED_QRIS_IMG };
+      fullHtml = "<!DOCTYPE html>\n" + rawHtml.slice(0, s + 24) + "\n  const defaultData = " + JSON.stringify(exportData, null, 2) + ";\n  " + rawHtml.slice(e);
+    }
+    const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "index.html";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function resetDefaultData() {
+    if (confirm("Kembalikan semua data ke pengaturan default?")) {
+      localStorage.removeItem(STORAGE_KEY);
+      appData = JSON.parse(JSON.stringify(defaultData));
+      renderUI(); closeAllModals();
+    }
+  }
+
+  closeAllModals();
+  renderUI();
+  setInterval(updateClockAndPrayers, 1000);
+</script>
+</body></html>
