@@ -874,29 +874,231 @@
     .ed-kajian-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 0.74rem; font-weight: 800; color: var(--accent-gold); }
     .error-msg { color: #fca5a5; background: rgba(153, 27, 27, 0.45); border: 1px solid #ef4444; padding: 8px 10px; border-radius: 9px; font-size: 0.78rem; margin-top: 8px; display: none; }
 
+    /* ===== TEMA HITAM GOLD (LENGKAP) ===== */
     body[data-theme="black-gold"] {
-      --bg-outer: #050505; --bg-green-top: #1a1508; --bg-green-mid: #0c0a05; --bg-green-bot: #050505;
-      --accent-green: #d4af37; --accent-green-light: #f5d061; --accent-gold: #facc15; --card-dark: #0a0906; --card-border: #a17e22;
+      --bg-outer: #050505;
+      --bg-green-top: #1a1508;
+      --bg-green-mid: #0c0a05;
+      --bg-green-bot: #050505;
+      --accent-green: #d4af37;
+      --accent-green-light: #f5d061;
+      --accent-gold: #facc15;
+      --card-dark: #0a0906;
+      --card-border: #a17e22;
     }
-    body[data-theme="black-gold"] .app-shell { background: radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.18) 0%, transparent 60%), linear-gradient(180deg, #16130b 0%, #0b0906 45%, #040404 100%); }
-    body[data-theme="black-gold"] .app-header, body[data-theme="black-gold"] .hero-banner, body[data-theme="black-gold"] .ramadhan-card, body[data-theme="black-gold"] .rm-slide, body[data-theme="black-gold"] .khatib-card, body[data-theme="black-gold"] .program-pill, body[data-theme="black-gold"] .fin-report-card, body[data-theme="black-gold"] .qris-display, body[data-theme="black-gold"] .modal-sheet {
+    body[data-theme="black-gold"] .app-shell {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.18) 0%, transparent 60%),
+        linear-gradient(180deg, #16130b 0%, #0b0906 45%, #040404 100%);
+    }
+    body[data-theme="black-gold"] .app-header,
+    body[data-theme="black-gold"] .hero-banner,
+    body[data-theme="black-gold"] .ayyamul-card,
+    body[data-theme="black-gold"] .ramadhan-card,
+    body[data-theme="black-gold"] .rm-slide,
+    body[data-theme="black-gold"] .khatib-card,
+    body[data-theme="black-gold"] .program-pill,
+    body[data-theme="black-gold"] .fin-report-card,
+    body[data-theme="black-gold"] .qris-display,
+    body[data-theme="black-gold"] .modal-sheet {
       background: linear-gradient(135deg, #1b170e 0%, #0f0d08 55%, #070604 100%);
       border-color: rgba(250, 204, 21, 0.65);
     }
-    body[data-theme="black-gold"] .bottom-nav { background: #080705; border-top-color: var(--accent-gold); }
-    body[data-theme="black-gold"] .nav-qris-btn { background: linear-gradient(135deg, #2e2610 0%, #141006 55%, #050402 100%); }
-
-    body[data-theme="blue-gold"] {
-      --bg-outer: #030a18; --bg-green-top: #0c2d5e; --bg-green-mid: #081e42; --bg-green-bot: #041024;
-      --accent-green: #3b82f6; --accent-green-light: #60a5fa; --accent-gold: #facc15; --card-dark: #071226; --card-border: #2563eb;
+    body[data-theme="black-gold"] .program-left {
+      background: linear-gradient(180deg, #211b0c 0%, #0e0b05 100%);
+      border-right-color: var(--accent-gold);
     }
-    body[data-theme="blue-gold"] .app-shell { background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.25) 0%, transparent 60%), linear-gradient(180deg, #0d3269 0%, #081e42 45%, #041024 100%); }
-    body[data-theme="blue-gold"] .app-header, body[data-theme="blue-gold"] .hero-banner, body[data-theme="blue-gold"] .ramadhan-card, body[data-theme="blue-gold"] .rm-slide, body[data-theme="blue-gold"] .khatib-card, body[data-theme="blue-gold"] .program-pill, body[data-theme="blue-gold"] .fin-report-card, body[data-theme="blue-gold"] .qris-display, body[data-theme="blue-gold"] .modal-sheet {
+    body[data-theme="black-gold"] .prayer-card {
+      border-color: #a17e22;
+      box-shadow: inset 0 1px 6px rgba(250, 204, 21, 0.16), 0 3px 6px rgba(0,0,0,0.6);
+    }
+    body[data-theme="black-gold"] .prayer-card.active {
+      border-color: var(--accent-gold);
+      background: linear-gradient(180deg, #211b0a 0%, #050402 100%);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.42), inset 0 0 8px rgba(250, 204, 21, 0.18);
+    }
+    body[data-theme="black-gold"] .prayer-card .p-name,
+    body[data-theme="black-gold"] .header-left .hijri-text,
+    body[data-theme="black-gold"] .next-prayer-bar .np-name,
+    body[data-theme="black-gold"] .rm-date-hijri,
+    body[data-theme="black-gold"] .fin-line .val-green,
+    body[data-theme="black-gold"] .kajian-meta strong,
+    body[data-theme="black-gold"] .khatib-card .kh-row strong,
+    body[data-theme="black-gold"] .rm-kultum-box strong,
+    body[data-theme="black-gold"] .form-group label {
+      color: #fde047;
+    }
+    body[data-theme="black-gold"] .rm-kultum-type,
+    body[data-theme="black-gold"] .kajian-waktu {
+      background: var(--accent-gold);
+      color: #111111;
+    }
+    body[data-theme="black-gold"] .sound-bar,
+    body[data-theme="black-gold"] .theme-bar,
+    body[data-theme="black-gold"] .finance-mini,
+    body[data-theme="black-gold"] .kajian-item,
+    body[data-theme="black-gold"] .menu-card,
+    body[data-theme="black-gold"] .ed-kajian-card,
+    body[data-theme="black-gold"] .detail-box,
+    body[data-theme="black-gold"] .qris-bank-info {
+      background: rgba(12, 10, 6, 0.82);
+      border-color: rgba(250, 204, 21, 0.42);
+    }
+    body[data-theme="black-gold"] .kajian-item.upcoming-highlight {
+      background: linear-gradient(135deg, rgba(48, 38, 12, 0.92) 0%, rgba(16, 13, 6, 0.9) 100%);
+      border-color: var(--accent-gold);
+    }
+    body[data-theme="black-gold"] .ayyamul-box,
+    body[data-theme="black-gold"] .ramadhan-box {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(36, 29, 9, 0.55) 100%);
+      border-color: rgba(250, 204, 21, 0.45);
+    }
+    body[data-theme="black-gold"] .pill-btn,
+    body[data-theme="black-gold"] .btn-secondary,
+    body[data-theme="black-gold"] .finance-mini .f-btn,
+    body[data-theme="black-gold"] .rm-carousel-btn,
+    body[data-theme="black-gold"] .wa-contact-btn {
+      background: #1f1a0d;
+      border-color: var(--accent-gold);
+      color: #fef08a;
+    }
+    body[data-theme="black-gold"] .pill-btn.active {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #0a0a0a;
+    }
+    body[data-theme="black-gold"] .section-title span.sub-badge {
+      border-color: #a17e22;
+      color: #fef08a;
+    }
+    body[data-theme="black-gold"] .form-group input,
+    body[data-theme="black-gold"] .form-group textarea,
+    body[data-theme="black-gold"] .form-group select {
+      background: rgba(0, 0, 0, 0.7);
+      border-color: #a17e22;
+    }
+    body[data-theme="black-gold"] .bottom-nav {
+      background: #080705;
+      border-top-color: var(--accent-gold);
+    }
+    body[data-theme="black-gold"] .nav-qris-btn {
+      background: linear-gradient(135deg, #2e2610 0%, #141006 55%, #050402 100%);
+      border-color: var(--accent-gold);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65), 0 0 12px rgba(250, 204, 21, 0.35);
+    }
+
+    /* ===== TEMA BIRU GOLD (LENGKAP) ===== */
+    body[data-theme="blue-gold"] {
+      --bg-outer: #030a18;
+      --bg-green-top: #0c2d5e;
+      --bg-green-mid: #081e42;
+      --bg-green-bot: #041024;
+      --accent-green: #3b82f6;
+      --accent-green-light: #60a5fa;
+      --accent-gold: #facc15;
+      --card-dark: #071226;
+      --card-border: #2563eb;
+    }
+    body[data-theme="blue-gold"] .app-shell {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.25) 0%, transparent 60%),
+        linear-gradient(180deg, #0d3269 0%, #081e42 45%, #041024 100%);
+    }
+    body[data-theme="blue-gold"] .app-header,
+    body[data-theme="blue-gold"] .hero-banner,
+    body[data-theme="blue-gold"] .ayyamul-card,
+    body[data-theme="blue-gold"] .ramadhan-card,
+    body[data-theme="blue-gold"] .rm-slide,
+    body[data-theme="blue-gold"] .khatib-card,
+    body[data-theme="blue-gold"] .program-pill,
+    body[data-theme="blue-gold"] .fin-report-card,
+    body[data-theme="blue-gold"] .qris-display,
+    body[data-theme="blue-gold"] .modal-sheet {
       background: linear-gradient(135deg, #103b7a 0%, #0a244f 55%, #05132b 100%);
       border-color: rgba(250, 204, 21, 0.68);
     }
-    body[data-theme="blue-gold"] .bottom-nav { background: #041024; border-top-color: var(--accent-gold); }
-    body[data-theme="blue-gold"] .nav-qris-btn { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #0c2d5e 100%); }
+    body[data-theme="blue-gold"] .program-left {
+      background: linear-gradient(180deg, #0e356d 0%, #071c3d 100%);
+      border-right-color: var(--accent-gold);
+    }
+    body[data-theme="blue-gold"] .prayer-card {
+      border-color: #2563eb;
+      box-shadow: inset 0 1px 6px rgba(59, 130, 246, 0.2), 0 3px 6px rgba(0,0,0,0.5);
+    }
+    body[data-theme="blue-gold"] .prayer-card.active {
+      border-color: var(--accent-gold);
+      background: linear-gradient(180deg, #12356b 0%, #040d1d 100%);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.4), inset 0 0 8px rgba(59, 130, 246, 0.25);
+    }
+    body[data-theme="blue-gold"] .prayer-card .p-name,
+    body[data-theme="blue-gold"] .header-left .hijri-text,
+    body[data-theme="blue-gold"] .next-prayer-bar .np-name,
+    body[data-theme="blue-gold"] .rm-date-hijri,
+    body[data-theme="blue-gold"] .fin-line .val-green,
+    body[data-theme="blue-gold"] .kajian-meta strong,
+    body[data-theme="blue-gold"] .khatib-card .kh-row strong,
+    body[data-theme="blue-gold"] .rm-kultum-box strong,
+    body[data-theme="blue-gold"] .form-group label {
+      color: #93c5fd;
+    }
+    body[data-theme="blue-gold"] .rm-kultum-type,
+    body[data-theme="blue-gold"] .kajian-waktu {
+      background: #60a5fa;
+      color: #082f49;
+    }
+    body[data-theme="blue-gold"] .sound-bar,
+    body[data-theme="blue-gold"] .theme-bar,
+    body[data-theme="blue-gold"] .finance-mini,
+    body[data-theme="blue-gold"] .kajian-item,
+    body[data-theme="blue-gold"] .menu-card,
+    body[data-theme="blue-gold"] .ed-kajian-card,
+    body[data-theme="blue-gold"] .detail-box,
+    body[data-theme="blue-gold"] .qris-bank-info {
+      background: rgba(6, 20, 44, 0.82);
+      border-color: rgba(96, 165, 250, 0.45);
+    }
+    body[data-theme="blue-gold"] .kajian-item.upcoming-highlight {
+      background: linear-gradient(135deg, rgba(22, 66, 133, 0.92) 0%, rgba(10, 34, 72, 0.9) 100%);
+      border-color: var(--accent-gold);
+    }
+    body[data-theme="blue-gold"] .ayyamul-box,
+    body[data-theme="blue-gold"] .ramadhan-box {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(16, 53, 107, 0.55) 100%);
+      border-color: rgba(96, 165, 250, 0.45);
+    }
+    body[data-theme="blue-gold"] .pill-btn,
+    body[data-theme="blue-gold"] .btn-secondary,
+    body[data-theme="blue-gold"] .finance-mini .f-btn,
+    body[data-theme="blue-gold"] .rm-carousel-btn,
+    body[data-theme="blue-gold"] .wa-contact-btn {
+      background: #0e356d;
+      border-color: #60a5fa;
+      color: #dbeafe;
+    }
+    body[data-theme="blue-gold"] .pill-btn.active {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #082f49;
+    }
+    body[data-theme="blue-gold"] .section-title span.sub-badge {
+      border-color: #2563eb;
+      color: #dbeafe;
+    }
+    body[data-theme="blue-gold"] .form-group input,
+    body[data-theme="blue-gold"] .form-group textarea,
+    body[data-theme="blue-gold"] .form-group select {
+      background: rgba(0, 0, 0, 0.65);
+      border-color: #2563eb;
+    }
+    body[data-theme="blue-gold"] .bottom-nav {
+      background: #041024;
+      border-top-color: var(--accent-gold);
+    }
+    body[data-theme="blue-gold"] .nav-qris-btn {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #0c2d5e 100%);
+      border-color: var(--accent-gold);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6), 0 0 12px rgba(59, 130, 246, 0.4);
+    }
   </style>
 </head>
 <body data-theme="blue-gold">
@@ -917,7 +1119,7 @@
       <div class="hijri-text" id="live-hijri">16 Rajab 1448 H</div>
     </div>
     <div class="header-right" style="margin-left:auto;">
-      <div class="clock-pill font-bakbak" id="live-clock">17:06:43</div>
+      <div class="clock-pill font-bakbak" id="live-clock">17:31:00</div>
     </div>
   </header>
 
@@ -929,7 +1131,7 @@
         <div class="np-label">Menuju Waktu Shalat</div>
         <div class="np-name" id="next-prayer-name">Maghrib</div>
       </div>
-      <div class="np-countdown font-bakbak" id="next-prayer-countdown">01:34:17</div>
+      <div class="np-countdown font-bakbak" id="next-prayer-countdown">01:10:00</div>
     </div>
   </section>
 
@@ -957,44 +1159,14 @@
     <span>Jadwal Shalat Kemenag</span>
     <span class="sub-badge" id="ui-city">Kota Denpasar (WITA)</span>
   </div>
-  <div class="prayer-grid" id="prayer-grid">
-      <div class="prayer-card ">
-        <div class="p-name">Shubuh</div>
-        <div class="p-time font-bakbak">04:36</div>
-      </div>
-    
-      <div class="prayer-card ">
-        <div class="p-name">Terbit</div>
-        <div class="p-time font-bakbak">05:56</div>
-      </div>
-    
-      <div class="prayer-card ">
-        <div class="p-name">Shalat Jum'at</div>
-        <div class="p-time font-bakbak">12:22</div>
-      </div>
-    
-      <div class="prayer-card ">
-        <div class="p-name">Ashar</div>
-        <div class="p-time font-bakbak">15:48</div>
-      </div>
-    
-      <div class="prayer-card active">
-        <div class="p-name">Maghrib</div>
-        <div class="p-time font-bakbak">18:41</div>
-      </div>
-    
-      <div class="prayer-card ">
-        <div class="p-name">Isya</div>
-        <div class="p-time font-bakbak">19:57</div>
-      </div>
-    </div>
+  <div class="prayer-grid" id="prayer-grid"></div>
 
   <section class="ramadhan-card" id="ramadhan-countdown-card">
     <div class="ramadhan-top">
       <div class="ramadhan-title">🌙 Menuju Ramadhan 1448 H</div>
       <div class="ramadhan-sub" id="ramadhan-target-date">7 Februari 2027</div>
     </div>
-    <div id="ramadhan-countdown-content"><div class="ramadhan-grid"><div class="ramadhan-box"><div class="ramadhan-num font-bakbak">43</div><div class="ramadhan-unit">Hari</div></div><div class="ramadhan-box"><div class="ramadhan-num font-bakbak">06</div><div class="ramadhan-unit">Jam</div></div><div class="ramadhan-box"><div class="ramadhan-num font-bakbak">53</div><div class="ramadhan-unit">Menit</div></div></div></div>
+    <div id="ramadhan-countdown-content"></div>
   </section>
 
   <section class="ayyamul-card" id="ayyamul-bidh-card">
@@ -1002,7 +1174,7 @@
       <div class="ayyamul-title">🌕 Puasa Ayyamul Bidh</div>
       <div class="ayyamul-sub" id="ayyamul-month-label">13–15 Syaban 1448 H</div>
     </div>
-    <div class="ayyamul-grid" id="ayyamul-bidh-grid"><div class="ayyamul-box "><div class="ayyamul-hijri">13 Syaban</div><div class="ayyamul-masehi">21 Jan 2027</div><div class="ayyamul-day">Kamis</div></div><div class="ayyamul-box "><div class="ayyamul-hijri">14 Syaban</div><div class="ayyamul-masehi">22 Jan 2027</div><div class="ayyamul-day">Jumat</div></div><div class="ayyamul-box "><div class="ayyamul-hijri">15 Syaban</div><div class="ayyamul-masehi">23 Jan 2027</div><div class="ayyamul-day">Sabtu</div></div></div>
+    <div class="ayyamul-grid" id="ayyamul-bidh-grid"></div>
     <div class="ayyamul-note" id="ayyamul-bidh-note">Jadwal otomatis mengikuti koreksi tanggal Hijriyah (estimasi kalender).</div>
   </section>
 
@@ -1023,31 +1195,7 @@
 
   <div id="ui-kajian-sepekan-section">
     <div class="section-title"><span>Jadwal Kajian Sepekan</span></div>
-    <div class="kajian-list" id="ui-kajian-home-list">
-      <div class="kajian-item upcoming-highlight">
-        <div class="kajian-item-head">
-          <div>
-            <span class="kajian-hari">Hari Senin</span>
-            <span class="kajian-tanggal"> • 28 Desember 2026</span>
-            <span class="kajian-badge-next">Akan Datang</span>
-          </div>
-          <span class="kajian-waktu">Ba'da Maghrib</span>
-        </div>
-        <div class="kajian-meta"><strong>Pemateri:</strong> Ustadz Syahrullah Hamid, S.Pd.I<br><strong>Tema:</strong> Kajian Senin</div>
-      </div>
-    
-      <div class="kajian-item ">
-        <div class="kajian-item-head">
-          <div>
-            <span class="kajian-hari">Hari Kamis</span>
-            <span class="kajian-tanggal"> • 31 Desember 2026</span>
-            
-          </div>
-          <span class="kajian-waktu">Ba'da Maghrib</span>
-        </div>
-        <div class="kajian-meta"><strong>Pemateri:</strong> Ustadz Nur Asyur<br><strong>Tema:</strong> Kajian Kamis</div>
-      </div>
-    </div>
+    <div class="kajian-list" id="ui-kajian-home-list"></div>
   </div>
 
   <div class="ramadhan-carousel-wrap">
@@ -1056,411 +1204,11 @@
       <div class="rm-carousel-title font-bakbak">INFO RAMADHAN 1448 H</div>
       <button type="button" class="rm-carousel-btn" onclick="scrollRamadhanCarousel(1)" aria-label="Berikutnya">›</button>
     </div>
-    <div class="rm-carousel-track" id="ui-ramadhan-carousel">
-      <div class="rm-slide" data-rm-idx="0">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Minggu, 7 Februari 2027</div>
-            <div class="rm-date-hijri">1 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="1">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Senin, 8 Februari 2027</div>
-            <div class="rm-date-hijri">2 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="2">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Selasa, 9 Februari 2027</div>
-            <div class="rm-date-hijri">3 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="3">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Rabu, 10 Februari 2027</div>
-            <div class="rm-date-hijri">4 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="4">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Kamis, 11 Februari 2027</div>
-            <div class="rm-date-hijri">5 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="5">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Jumat, 12 Februari 2027</div>
-            <div class="rm-date-hijri">6 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="6">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Sabtu, 13 Februari 2027</div>
-            <div class="rm-date-hijri">7 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="7">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Minggu, 14 Februari 2027</div>
-            <div class="rm-date-hijri">8 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="8">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Senin, 15 Februari 2027</div>
-            <div class="rm-date-hijri">9 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="9">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Selasa, 16 Februari 2027</div>
-            <div class="rm-date-hijri">10 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="10">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Rabu, 17 Februari 2027</div>
-            <div class="rm-date-hijri">11 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="11">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Kamis, 18 Februari 2027</div>
-            <div class="rm-date-hijri">12 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="12">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Jumat, 19 Februari 2027</div>
-            <div class="rm-date-hijri">13 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="13">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Sabtu, 20 Februari 2027</div>
-            <div class="rm-date-hijri">14 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="14">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Minggu, 21 Februari 2027</div>
-            <div class="rm-date-hijri">15 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="15">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Senin, 22 Februari 2027</div>
-            <div class="rm-date-hijri">16 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="16">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Selasa, 23 Februari 2027</div>
-            <div class="rm-date-hijri">17 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="17">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Rabu, 24 Februari 2027</div>
-            <div class="rm-date-hijri">18 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="18">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Kamis, 25 Februari 2027</div>
-            <div class="rm-date-hijri">19 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="19">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Jumat, 26 Februari 2027</div>
-            <div class="rm-date-hijri">20 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="20">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Sabtu, 27 Februari 2027</div>
-            <div class="rm-date-hijri">21 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="21">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Minggu, 28 Februari 2027</div>
-            <div class="rm-date-hijri">22 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="22">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Senin, 1 Maret 2027</div>
-            <div class="rm-date-hijri">23 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="23">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Selasa, 2 Maret 2027</div>
-            <div class="rm-date-hijri">24 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="24">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Rabu, 3 Maret 2027</div>
-            <div class="rm-date-hijri">25 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="25">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Kamis, 4 Maret 2027</div>
-            <div class="rm-date-hijri">26 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="26">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Jumat, 5 Maret 2027</div>
-            <div class="rm-date-hijri">27 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="27">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Sabtu, 6 Maret 2027</div>
-            <div class="rm-date-hijri">28 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="28">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Minggu, 7 Maret 2027</div>
-            <div class="rm-date-hijri">29 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    
-      <div class="rm-slide" data-rm-idx="29">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Senin, 8 Maret 2027</div>
-            <div class="rm-date-hijri">30 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM SHUBUH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-          <div class="rm-kultum-box"><span class="rm-kultum-type">KULTUM TARAWIH</span><br><strong>Penceramah:</strong> -<br><strong>Tema:</strong> -</div>
-        </div>
-      </div>
-    </div>
+    <div class="rm-carousel-track" id="ui-ramadhan-carousel"></div>
   </div>
 
   <div class="section-title"><span>Info Program &amp; Kegiatan</span></div>
-  <div class="program-list" id="ui-program-home-list">
-      <div class="program-pill">
-        <div class="program-left"><div class="program-title">Podcast Lingkaran Rahmat</div></div>
-        <div class="program-right">Bincang-Bincang Santai setiap Sabtu Pagi</div>
-      </div>
-    
-      <div class="program-pill">
-        <div class="program-left"><div class="program-title">Buka Puasa Bersama</div></div>
-        <div class="program-right">Buka puasa sunnah senin kamis </div>
-      </div>
-    </div>
+  <div class="program-list" id="ui-program-home-list"></div>
 
   <div class="section-title"><span>Menu Layanan &amp; Informasi</span></div>
   <div class="menu-grid">
@@ -1605,51 +1353,13 @@
         <span>Info Program &amp; Kegiatan</span>
         <button type="button" class="pill-btn active" onclick="addProgramRowEditor()">+ Tambah Program</button>
       </div>
-      <div id="ed-program-list">
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head"><span>Program #1</span><button type="button" class="btn-del" onclick="tempProgramEditor.splice(0,1);renderProgramEditor();autoSaveFromEditor();">Hapus</button></div>
-        <div class="form-group"><label>Judul</label><input type="text" value="Podcast Lingkaran Rahmat" oninput="tempProgramEditor[0].title=this.value;autoSaveFromEditor();"></div>
-        <div class="form-group" style="margin-bottom:0;"><label>Keterangan</label><textarea rows="2" oninput="tempProgramEditor[0].desc=this.value;autoSaveFromEditor();">Bincang-Bincang Santai setiap Sabtu Pagi</textarea></div>
-      </div>
-    
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head"><span>Program #2</span><button type="button" class="btn-del" onclick="tempProgramEditor.splice(1,1);renderProgramEditor();autoSaveFromEditor();">Hapus</button></div>
-        <div class="form-group"><label>Judul</label><input type="text" value="Buka Puasa Bersama" oninput="tempProgramEditor[1].title=this.value;autoSaveFromEditor();"></div>
-        <div class="form-group" style="margin-bottom:0;"><label>Keterangan</label><textarea rows="2" oninput="tempProgramEditor[1].desc=this.value;autoSaveFromEditor();">Buka puasa sunnah senin kamis </textarea></div>
-      </div>
-    </div>
+      <div id="ed-program-list"></div>
 
       <div class="section-title">
         <span>Jadwal Kajian Sepekan</span>
         <button type="button" class="pill-btn active" onclick="addKajianRowEditor()">+ Tambah Kajian</button>
       </div>
-      <div id="ed-kajian-list">
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head"><span>Kajian #1</span><button type="button" class="btn-del" onclick="tempKajianEditor.splice(0,1);renderKajianEditor();autoSaveFromEditor();">Hapus</button></div>
-        <div class="form-row">
-          <div class="form-group"><label>Hari</label><input type="text" value="Hari Senin" oninput="tempKajianEditor[0].hari=this.value;autoSaveFromEditor();"></div>
-          <div class="form-group"><label>Tanggal</label><input type="text" value="28 Desember 2026" oninput="tempKajianEditor[0].tanggal=this.value;autoSaveFromEditor();"></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><label>Waktu</label><input type="text" value="Ba'da Maghrib" oninput="tempKajianEditor[0].waktu=this.value;autoSaveFromEditor();"></div>
-          <div class="form-group"><label>Pemateri</label><input type="text" value="Ustadz Syahrullah Hamid, S.Pd.I" oninput="tempKajianEditor[0].pemateri=this.value;autoSaveFromEditor();"></div>
-        </div>
-        <div class="form-group" style="margin-bottom:0;"><label>Tema</label><input type="text" value="Kajian Senin" oninput="tempKajianEditor[0].tema=this.value;autoSaveFromEditor();"></div>
-      </div>
-    
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head"><span>Kajian #2</span><button type="button" class="btn-del" onclick="tempKajianEditor.splice(1,1);renderKajianEditor();autoSaveFromEditor();">Hapus</button></div>
-        <div class="form-row">
-          <div class="form-group"><label>Hari</label><input type="text" value="Hari Kamis" oninput="tempKajianEditor[1].hari=this.value;autoSaveFromEditor();"></div>
-          <div class="form-group"><label>Tanggal</label><input type="text" value="31 Desember 2026" oninput="tempKajianEditor[1].tanggal=this.value;autoSaveFromEditor();"></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><label>Waktu</label><input type="text" value="Ba'da Maghrib" oninput="tempKajianEditor[1].waktu=this.value;autoSaveFromEditor();"></div>
-          <div class="form-group"><label>Pemateri</label><input type="text" value="Ustadz Nur Asyur" oninput="tempKajianEditor[1].pemateri=this.value;autoSaveFromEditor();"></div>
-        </div>
-        <div class="form-group" style="margin-bottom:0;"><label>Tema</label><input type="text" value="Kajian Kamis" oninput="tempKajianEditor[1].tema=this.value;autoSaveFromEditor();"></div>
-      </div>
-    </div>
+      <div id="ed-kajian-list"></div>
 
       <div class="section-title"><span>Laporan Keuangan</span></div>
       <div class="form-group"><label>Periode Laporan</label><input type="text" id="ed-fin-periode" oninput="autoSaveFromEditor()"></div>
@@ -1679,16 +1389,7 @@
         <span>Kontak WhatsApp Pengurus</span>
         <button type="button" class="pill-btn active" onclick="addPengurusWaEditor()">+ Tambah Kontak</button>
       </div>
-      <div id="ed-pengurus-wa-list">
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head"><span>Pengurus #1</span><button type="button" class="btn-del" onclick="tempPengurusWaEditor.splice(0,1);renderPengurusWaEditor();autoSaveFromEditor();">Hapus</button></div>
-        <div class="form-row">
-          <div class="form-group"><label>Bidang</label><input type="text" value="Ibadah" oninput="tempPengurusWaEditor[0].bidang=this.value;autoSaveFromEditor();"></div>
-          <div class="form-group"><label>Nama</label><input type="text" value="Pak Feri Hendri" oninput="tempPengurusWaEditor[0].nama=this.value;autoSaveFromEditor();"></div>
-        </div>
-        <div class="form-group" style="margin-bottom:0;"><label>Nomor WA</label><input type="text" value="087874489356" oninput="tempPengurusWaEditor[0].nomor=this.value;autoSaveFromEditor();"></div>
-      </div>
-    </div>
+      <div id="ed-pengurus-wa-list"></div>
 
       <div class="section-title"><span>Link &amp; Sosial Media</span></div>
       <div class="form-group"><label>Link Maps</label><input type="url" id="ed-maps-url" oninput="autoSaveFromEditor()"></div>
@@ -1704,7 +1405,7 @@
 
 <script>
   const ADMIN_PASS = "MHA$#1234";
-  const STORAGE_KEY = "mha_digital_hub_data_v2";
+  const STORAGE_KEY = "mha_digital_hub_data_v3";
   const SOUND_KEY = "mha_sound_enabled_v1";
   const THEME_KEY = "mha_user_theme_v1";
   const LOCKED_QRIS_IMG = "qriscode.jpg";
@@ -1737,88 +1438,50 @@
 
   /*__DEFAULT_DATA_START__*/
   const defaultData = {
-  "dataVersion": "mha-v2-20261225",
-  "mosqueName": "Mushola Hasan Ali",
-  "city": "Kota Denpasar (WITA)",
-  "theme": "blue-gold",
-  "tagline": "Pusat Informasi, Jadwal Shalat & Kegiatan Mushola",
-  "hijriOffset": 1,
-  "hijriManual": "",
-  "prayerCorrections": {
-    "Subuh": 0,
-    "Terbit": 0,
-    "Dzuhur": 0,
-    "Ashar": 0,
-    "Maghrib": 0,
-    "Isya": 0
-  },
-  "prayers": {
-    "Subuh": "04:36",
-    "Terbit": "05:56",
-    "Dzuhur": "12:22",
-    "Ashar": "15:48",
-    "Maghrib": "18:41",
-    "Isya": "19:57"
-  },
-  "finance": {
-    "periode": "18 – 24 Desember 2026",
-    "saldoAwal": 10737200,
-    "infaqJumat": 2075000,
-    "infaqQrisLabel": "Infaq dari QRIS tgl 18 – 24 Des",
-    "infaqQris": 467000,
-    "pengeluaran": 4425000
-  },
-  "khatibJumat": {
-    "tanggal": "25 Desember 2026",
-    "khatib": "Ustadz Samsul Arifin, S.Th.I, M.Pd.I",
-    "tema": "Makna Sukses Dalam Pandangan Allah"
-  },
-  "programRutin": [
-    {
-      "title": "Podcast Lingkaran Rahmat",
-      "desc": "Bincang-Bincang Santai setiap Sabtu Pagi"
+    "dataVersion": "mha-v3-20261225",
+    "mosqueName": "Mushola Hasan Ali",
+    "city": "Kota Denpasar (WITA)",
+    "theme": "blue-gold",
+    "tagline": "Pusat Informasi, Jadwal Shalat & Kegiatan Mushola",
+    "hijriOffset": 1,
+    "hijriManual": "",
+    "prayerCorrections": { "Subuh": 0, "Terbit": 0, "Dzuhur": 0, "Ashar": 0, "Maghrib": 0, "Isya": 0 },
+    "prayers": { "Subuh": "04:36", "Terbit": "05:56", "Dzuhur": "12:22", "Ashar": "15:48", "Maghrib": "18:41", "Isya": "19:57" },
+    "finance": {
+      "periode": "18 – 24 Desember 2026",
+      "saldoAwal": 10737200,
+      "infaqJumat": 2075000,
+      "infaqQrisLabel": "Infaq dari QRIS tgl 18 – 24 Des",
+      "infaqQris": 467000,
+      "pengeluaran": 4425000
     },
-    {
-      "title": "Buka Puasa Bersama",
-      "desc": "Buka puasa sunnah senin kamis "
-    }
-  ],
-  "kajianSepekan": [
-    {
-      "hari": "Hari Senin",
-      "tanggal": "28 Desember 2026",
-      "waktu": "Ba'da Maghrib",
-      "pemateri": "Ustadz Syahrullah Hamid, S.Pd.I",
-      "tema": "Kajian Senin"
+    "khatibJumat": {
+      "tanggal": "25 Desember 2026",
+      "khatib": "Ustadz Samsul Arifin, S.Th.I, M.Pd.I",
+      "tema": "Makna Sukses Dalam Pandangan Allah"
     },
-    {
-      "hari": "Hari Kamis",
-      "tanggal": "31 Desember 2026",
-      "waktu": "Ba'da Maghrib",
-      "pemateri": "Ustadz Nur Asyur",
-      "tema": "Kajian Kamis"
+    "programRutin": [
+      { "title": "Podcast Lingkaran Rahmat", "desc": "Bincang-Bincang Santai setiap Sabtu Pagi" },
+      { "title": "Buka Puasa Bersama", "desc": "Buka puasa sunnah senin kamis" }
+    ],
+    "kajianSepekan": [
+      { "hari": "Hari Senin", "tanggal": "28 Desember 2026", "waktu": "Ba'da Maghrib", "pemateri": "Ustadz Syahrullah Hamid, S.Pd.I", "tema": "Kajian Senin" },
+      { "hari": "Hari Kamis", "tanggal": "31 Desember 2026", "waktu": "Ba'da Maghrib", "pemateri": "Ustadz Nur Asyur", "tema": "Kajian Kamis" }
+    ],
+    "qrisImg": LOCKED_QRIS_IMG,
+    "bankName": "BSI",
+    "bankNum": "7381062807",
+    "bankHolder": "Mushola Hasan Ali Gedung MUI",
+    "infaq": "Silakan scan kode QRIS atau transfer ke rekening resmi Mushola Hasan Ali Gedung MUI.",
+    "pengurusWa": [{ "bidang": "Ibadah", "nama": "Pak Feri Hendri", "nomor": "087874489356" }],
+    "mapsUrl": "https://maps.app.goo.gl/SbRNYvPxVoroxQBm8",
+    "liveUrl": "https://www.youtube.com/@LingkaranRahmat",
+    "adminDigitalWa": "6282341776622",
+    "socialMedia": {
+      "instagram": "https://www.instagram.com/mushollahasanali/",
+      "youtube": "https://www.youtube.com/@LingkaranRahmat"
     }
-  ],
-  "qrisImg": "qriscode.jpg",
-  "bankName": "BSI",
-  "bankNum": "7381062807",
-  "bankHolder": "Mushola Hasan Ali Gedung MUI",
-  "infaq": "Silakan scan kode QRIS atau transfer ke rekening resmi Mushola Hasan Ali Gedung MUI.",
-  "pengurusWa": [
-    {
-      "bidang": "Ibadah",
-      "nama": "Pak Feri Hendri",
-      "nomor": "087874489356"
-    }
-  ],
-  "mapsUrl": "https://maps.app.goo.gl/SbRNYvPxVoroxQBm8",
-  "liveUrl": "https://www.youtube.com/@LingkaranRahmat",
-  "adminDigitalWa": "6282341776622",
-  "socialMedia": {
-    "instagram": "https://www.instagram.com/mushollahasanali/",
-    "youtube": "https://www.youtube.com/@LingkaranRahmat"
-  }
-};
+  };
   /*__DEFAULT_DATA_END__*/
 
   function getFinanceTotals(fin) {
@@ -1937,6 +1600,10 @@
   function applyTheme() {
     const t = appData.theme || "blue-gold";
     document.body.setAttribute("data-theme", t);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", t === "black-gold" ? "#0a0804" : (t === "blue-gold" ? "#081e42" : "#033307"));
+    }
     document.getElementById("btnThemeGreen").className = "pill-btn" + (t === "green-gold" ? " active" : "");
     document.getElementById("btnThemeBlack").className = "pill-btn" + (t === "black-gold" ? " active" : "");
     document.getElementById("btnThemeBlue").className = "pill-btn" + (t === "blue-gold" ? " active" : "");
@@ -2224,7 +1891,7 @@
       },
       about: {
         title: "ℹ️ About",
-        body: `<div class="detail-box" style="text-align:center;line-height:1.7;"><strong style="color:var(--accent-gold);font-size:1rem;">Mushola Hasan Ali - Digital Hub</strong>\nPusat Informasi, Jadwal Shalat & Kegiatan Mushola</div><a class="btn-gold" href="https://wa.me/${(appData.adminDigitalWa || "6282341776622").replace(/[^0-9]/g, "")}" target="_blank" rel="noopener">Chat Admin</a>`
+        body: `<div class="detail-box" style="text-align:center;line-height:1.7;"><strong style="color:var(--accent-gold);font-size:1rem;">Mushola Hasan Ali Digital Hub</strong>\nPusat Informasi, Jadwal Shalat & Kegiatan Mushola</div><a class="btn-gold" href="https://wa.me/${(appData.adminDigitalWa || "6282341776622").replace(/[^0-9]/g, "")}" target="_blank" rel="noopener">Chat Admin</a>`
       }
     };
     document.getElementById("modalTitle").textContent = map[key].title;
